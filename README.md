@@ -4,7 +4,7 @@ A multi-page café website template. Warm, illustrated, editorial: cream paper, 
 
 Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, **GSAP** (with `@gsap/react`), **Lenis** smooth scrolling, **Embla** and **lucide-react** icons.
 
-- **Live demo:** _filled in after the first deploy_
+- **Live demo:** https://honey-hibiscus.vercel.app
 - **Pages:** Home · Menu · Our story · Gallery · Visit
 - **License:** MIT (see `LICENSE`)
 
