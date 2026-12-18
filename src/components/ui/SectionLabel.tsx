@@ -1,6 +1,6 @@
 import { cn } from "@/lib/cn";
 
-/** A small-caps label with a rule running out to each side, like a printed heading. */
+/** A small label with a dot, used above section headings. */
 export function SectionLabel({
   children,
   className,
@@ -11,16 +11,9 @@ export function SectionLabel({
   align?: "start" | "center";
 }) {
   return (
-    <p
-      className={cn(
-        "flex items-center gap-3 text-brick",
-        align === "center" && "justify-center",
-        className,
-      )}
-    >
-      <span aria-hidden className="h-px w-8 bg-brick/45" />
-      <span className="smallcaps">{children}</span>
-      {align === "center" && <span aria-hidden className="h-px w-8 bg-brick/45" />}
+    <p className={cn("eyebrow flex items-center gap-3 text-rust", align === "center" && "justify-center", className)}>
+      <span aria-hidden className="size-2 rounded-full bg-rust" />
+      {children}
     </p>
   );
 }

@@ -1,8 +1,8 @@
 # Honey & Hibiscus
 
-An illustrated-print café website template. Every picture on the site is a public-domain plate (hand-coloured botanical engravings and 19th-century paintings), kept in the repo, graded to one palette and mounted on cream paper like a print in a book. Cream stock, ink rules, dotted leaders, gingham and stripe borders, hand-lettered display type.
+A warm coffee-coloured café website template: deep brown ink on a putty ground, one rust-red block, a chunky rounded display face set large, soft organic shapes and rounded cards, and real coffee photography kept in the repo and graded to one warm palette.
 
-Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, **GSAP** (with `@gsap/react`), **Lenis** smooth scrolling and **lucide-react** icons. The plates are stored locally as WebP files in `public/plates/` and listed in `CREDITS.md` with their source and licence.
+Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, **GSAP** (with `@gsap/react`), **Lenis** smooth scrolling and **lucide-react** icons. The photographs are stored locally as JPEG files in `public/photos/` and listed in `CREDITS.md` with their source and licence.
 
 - **Live demo:** https://honey-hibiscus.vercel.app
 - **Pages:** Home · Menu · Our story · Gallery · Visit
@@ -34,10 +34,10 @@ Everything a café owner would want to edit lives in four small files. You shoul
 | Café name, tagline, address, phone, hours, socials, homepage copy | `src/content/site.ts` |
 | The menu: categories, dishes, prices, dietary tags | `src/content/menu.ts` |
 | The gallery captions | `src/content/gallery.ts` |
-| The plates: which picture, its number and its caption | `src/components/art/Art.tsx` (the `PLATES` map) |
-| Which plate goes in each gallery tile | the `plate` field in `src/content/gallery.ts` |
-| Which plate appears beside a menu section or dish | `sectionPlate` and `dishPlate` at the bottom of `src/components/art/Art.tsx` |
-| The pictures themselves | `public/plates/` (one `.webp` per plate) |
+| The pictures: which photo, and its alt text | `src/components/art/Photos.tsx` (the `PHOTOS` map) |
+| Which photo goes in each gallery tile | the `photo` field in `src/content/gallery.ts` |
+| Which photo appears beside a menu section or dish | `sectionPhoto` in `src/app/menu/page.tsx`, `signaturePhoto` in `src/components/site/sections/Signatures.tsx` |
+| The photographs themselves | `public/photos/` (one `.jpg` per picture) |
 | Colours, fonts, spacing, the paper texture | `src/app/globals.css` |
 | Page titles and meta descriptions | each page's `metadata` export in `src/app/*/page.tsx` |
 
@@ -56,27 +56,25 @@ Everything a café owner would want to edit lives in four small files. You shoul
 
 Add a dish by adding an object. Add a section by adding a category to the `menu` array; the menu page and its sticky category nav both read from it.
 
-### The plates
+### The photographs
 
-Every picture is a public-domain print kept in `public/plates/` as a WebP with a transparent background, graded to the site palette. `CREDITS.md` lists where each one came from and its licence. Nothing is hotlinked, so the site keeps working if the source archives change.
+Every picture is a royalty-free photograph kept in `public/photos/`, graded to one warm palette. `CREDITS.md` lists where each one came from and its licence. Nothing is hotlinked.
 
-The `PLATES` map in `src/components/art/Art.tsx` is the whole picture library:
+The `PHOTOS` map in `src/components/art/Photos.tsx` is the whole picture library:
 
 ```ts
-hibiscus: {
-  src: "/plates/hibiscus.webp",
-  width: 505, height: 900,   // the file's real pixel size
-  label: "Hibiscus rosa-sinensis",
-  number: "Pl. I",
-  alt: "Hand-coloured engraving of a red hibiscus flower",
+heroCup: {
+  src: "/photos/hero-cup.jpg",
+  width: 1125, height: 2000,   // the file's real pixel size
+  alt: "Iced coffee in a tall glass, seen from above on a warm table",
 }
 ```
 
-- **To change a picture**, drop a new file in `public/plates/` and point `src`, `width` and `height` at it.
-- **To use a plate somewhere else**, change the `plate` name in `src/content/gallery.ts`, or the entry in `sectionPlate` (menu sections) or `dishPlate` (homepage cards).
-- **To add a plate**, add an entry to `PLATES` and use its name wherever you want it.
+- **To change a picture**, drop a new file in `public/photos/` and point `src`, `width` and `height` at it.
+- **To use a photo somewhere else**, change the `photo` name in `src/content/gallery.ts`, or the entries in `sectionPhoto` / `signaturePhoto`.
+- **To add a photo**, add an entry to `PHOTOS` and use its name wherever you want it.
 
-New plates should be public domain, cropped to the subject with a soft transparent edge, no larger than about 1000 px on the long side, and saved as WebP. The `<Plate>` component adds the cream mount and the caption under the picture; pass `bare` when the plate sits inside a frame you drew yourself.
+The `<Photo>` component crops the picture into a shape — `round` (the default rounded card), `blob-a`, `blob-b`, `blob-c` or `arch` — so the same file can sit in a card, a hero blob or a gallery tile. `Bean`, `BeanField`, `Dots` and `Badge` are the small decorative pieces (coffee beans, halftone patches, the round sticker).
 
 ### The colours
 
@@ -89,7 +87,7 @@ New plates should be public domain, cropped to the subject with a soft transpare
   --color-marigold: #ffb627;   /* ribbons, badges */
   --color-terracotta: #f0562e; /* buttons, links */
   --color-moss: #2f7d5b;       /* the green section and footer */
-  --color-moss: #3f5741;       /* the dark story section */
+  --color-rust: #b3361b;       /* the accent block */
   --color-pink: #f58ea8;
   --color-butter: #ffe08a;
 }
@@ -99,7 +97,7 @@ Change those six values and the whole site re-skins, including the dark story se
 
 ### Fonts
 
-Three Google fonts are loaded in `src/app/layout.tsx` with `next/font`: **Playfair Display** (display), **EB Garamond** (body) and **Pinyon Script** (the hand-lettered labels). Swap them there.
+Two Google fonts are loaded in `src/app/layout.tsx` with `next/font`: **Baloo 2** (the chunky rounded display face) and **DM Sans** (body). Swap them there.
 
 ---
 
@@ -113,7 +111,7 @@ src/
     menu/ about/ gallery/ contact/
     globals.css           the design system
   components/
-    art/                  Art.tsx: the plate library, plus the dish/section maps
+    art/                  Photos.tsx: the picture library, plus beans, dots and the badge
     ui/                   small building blocks: Button, Container, Reveal,
                           Marquee, Stamp, DottedRow, PageHeader
     site/                 Header, Footer, ContactForm, MenuNav, MotionProvider

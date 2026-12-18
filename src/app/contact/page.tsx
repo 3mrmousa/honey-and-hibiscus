@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ContactForm } from "@/components/site/ContactForm";
-import { Plate } from "@/components/art/Art";
+import { Photo } from "@/components/art/Photos";
 
 export const metadata: Metadata = {
   title: `Visit — ${site.name}`,
@@ -23,12 +23,12 @@ export default function ContactPage() {
             <Reveal>
               <div>
                 <SectionLabel>Address</SectionLabel>
-                <p className="mt-3 font-display text-[1.25rem] leading-snug">
+                <p className="display mt-3 text-[1.4rem] leading-snug text-brown">
                   {site.address.line1}, {site.address.line2}
                 </p>
                 <a
                   href={site.address.mapUrl}
-                  className="mt-2 inline-block font-display text-[0.98rem] italic text-brick underline decoration-brick/40 underline-offset-4 hover:decoration-brick"
+                  className="mt-2 inline-block text-[0.92rem] font-semibold text-rust underline decoration-rust/30 underline-offset-4 hover:decoration-rust"
                 >
                   Open in maps
                 </a>
@@ -36,73 +36,56 @@ export default function ContactPage() {
             </Reveal>
 
             <Reveal delay={0.06}>
-              <div className="rule pt-6">
+              <div className="border-t border-brown/15 pt-6">
                 <SectionLabel>Hours</SectionLabel>
                 <ul className="mt-3 space-y-1.5">
                   {site.hours.map((h) => (
-                    <li key={h.days} className="leader">
-                      <span className="font-display text-[1.05rem] italic text-ink-soft">{h.days}</span>
-                      <span aria-hidden className="leader-fill" />
-                      <span className="prices font-display text-[1.08rem]">{h.time}</span>
+                    <li key={h.days} className="flex items-baseline justify-between gap-4">
+                      <span className="text-[0.95rem] text-brown-soft">{h.days}</span>
+                      <span className="prices text-[1rem] font-semibold text-brown">{h.time}</span>
                     </li>
                   ))}
                 </ul>
-                <p className="mt-4 font-display text-[0.92rem] italic text-ink/60">{visit.note}</p>
+                <p className="mt-4 text-[0.88rem] text-brown-mute">{visit.note}</p>
               </div>
             </Reveal>
 
             <Reveal delay={0.1}>
-              <div className="rule grid gap-4 pt-6 sm:grid-cols-2">
+              <div className="grid gap-4 border-t border-brown/15 pt-6 sm:grid-cols-2">
                 <div>
-                  <p className="smallcaps text-ink/45">Call ahead</p>
-                  <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="mt-1.5 block font-display text-[1.05rem] hover:text-brick">
+                  <p className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-brown-mute">Call ahead</p>
+                  <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="mt-1.5 block text-[1rem] font-semibold text-brown hover:text-rust">
                     {site.phone}
                   </a>
                 </div>
                 <div>
-                  <p className="smallcaps text-ink/45">Write</p>
-                  <a href={`mailto:${site.email}`} className="mt-1.5 block font-display text-[1.05rem] hover:text-brick">
+                  <p className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-brown-mute">Write</p>
+                  <a href={`mailto:${site.email}`} className="mt-1.5 block text-[1rem] font-semibold text-brown hover:text-rust">
                     {site.email}
                   </a>
                 </div>
                 <div>
-                  <p className="smallcaps text-ink/45">Instagram</p>
-                  <a href={site.socials[0].href} className="mt-1.5 block font-display text-[1.05rem] hover:text-brick">
-                    {site.socials[0].label}
+                  <p className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-brown-mute">Instagram</p>
+                  <a href={site.socials[0].href} className="mt-1.5 block text-[1rem] font-semibold text-brown hover:text-rust">
+                    @honeyandhibiscus
                   </a>
                 </div>
                 <div>
-                  <p className="smallcaps text-ink/45">WhatsApp</p>
-                  <a
-                    href={`https://wa.me/${site.whatsapp.replace(/\D/g, "")}`}
-                    className="mt-1.5 block font-display text-[1.05rem] hover:text-brick"
-                  >
-                    {site.phone}
+                  <p className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-brown-mute">WhatsApp</p>
+                  <a href={`tel:${site.whatsapp.replace(/\s/g, "")}`} className="mt-1.5 block text-[1rem] font-semibold text-brown hover:text-rust">
+                    {site.whatsapp}
                   </a>
                 </div>
               </div>
             </Reveal>
 
             <Reveal delay={0.14}>
-              <div className="frame-ornate bg-cream p-4">
-                <div className="border border-ink/20 px-4 py-5">
-                  <Plate
-                    name="orange"
-                    bare
-                    caption={false}
-                    sizes="(max-width: 1024px) 80vw, 36vw"
-                    imgClassName="mx-auto max-h-64 w-auto object-contain"
-                  />
-                </div>
-                <p className="mt-3 pb-1 text-center">
-                  <span className="smallcaps text-ink/55">Pl. VI</span>
-                  <span className="mx-2 text-ink/30">·</span>
-                  <span className="font-display text-[0.9rem] italic text-ink">Citrus aurantium</span>
-                </p>
-              </div>
-              <p className="mt-4 text-center font-display text-[0.95rem] italic text-ink/60">
-                Two minutes from the Zamalek metro, behind the old cinema.
-              </p>
+              <Photo
+                name="overheadWood"
+                shape="blob-c"
+                sizes="(max-width: 1024px) 88vw, 40vw"
+                className="aspect-[16/10] w-full"
+              />
             </Reveal>
           </div>
 

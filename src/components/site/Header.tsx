@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { nav, site } from "@/content/site";
+import { nav } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { Container } from "@/components/ui/Container";
 
@@ -24,24 +24,20 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50">
-      {/* the printed edge of the card */}
-      <div aria-hidden className="gingham h-2" />
-
       <div
         className={cn(
           "border-b transition-colors duration-300",
-          scrolled
-            ? "border-ink/35 bg-paper/95 backdrop-blur-[2px]"
-            : "border-ink/20 bg-paper",
+          scrolled ? "border-brown/10 bg-putty/95 backdrop-blur" : "border-transparent bg-putty",
         )}
       >
-        <Container className="flex h-[4.5rem] items-center justify-between gap-4">
-          <Link href="/" className="group flex items-baseline gap-2 leading-none">
-            <span className="script text-[1.9rem] leading-none text-ink">Honey</span>
-            <span className="smallcaps pb-0.5 text-[0.6rem] text-brick">&amp; Hibiscus</span>
+        <Container className="flex h-[4.75rem] items-center justify-between gap-4">
+          <Link href="/" className="flex items-baseline gap-1.5 leading-none">
+            <span className="display-tight text-[1.6rem] text-brown">honey</span>
+            <span className="display text-[1.6rem] leading-none text-rust">&amp;</span>
+            <span className="display text-[1.6rem] leading-none text-brown">hibiscus</span>
           </Link>
 
-          <nav className="hidden items-center gap-7 md:flex">
+          <nav className="hidden items-center gap-1 md:flex">
             {nav.map((item) => {
               const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
               return (
@@ -49,10 +45,8 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "smallcaps border-b pb-1 transition-colors",
-                    active
-                      ? "border-brick text-ink"
-                      : "border-transparent text-ink/60 hover:border-ink/30 hover:text-ink",
+                    "rounded-full px-4 py-2 text-[0.9rem] font-medium transition-colors",
+                    active ? "bg-brown text-shell" : "text-brown-soft hover:bg-brown/8 hover:text-brown",
                   )}
                 >
                   {item.label}
@@ -70,7 +64,7 @@ export function Header() {
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
-              className="inline-flex size-10 items-center justify-center border border-ink md:hidden"
+              className="inline-flex size-10 items-center justify-center rounded-full bg-brown text-shell md:hidden"
             >
               {open ? <X className="size-4" /> : <Menu className="size-4" />}
             </button>
@@ -80,7 +74,7 @@ export function Header() {
 
       <div
         className={cn(
-          "overflow-hidden border-b border-ink/25 bg-cream transition-[max-height] duration-300 md:hidden",
+          "overflow-hidden bg-shell transition-[max-height] duration-300 md:hidden",
           open ? "max-h-96" : "max-h-0",
         )}
       >
@@ -89,7 +83,7 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className="smallcaps border-b border-ink/15 py-3.5 last:border-0"
+              className="border-b border-brown/10 py-3.5 text-[0.95rem] font-medium text-brown last:border-0"
             >
               {item.label}
             </Link>

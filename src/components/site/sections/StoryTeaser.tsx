@@ -1,64 +1,61 @@
 import { story } from "@/content/site";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Button } from "@/components/ui/Button";
-import { Plate } from "@/components/art/Art";
+import { Curve } from "@/components/ui/Curve";
+import { Photo, Dots } from "@/components/art/Photos";
 
 export function StoryTeaser() {
   return (
-    <section className="border-y border-ink/25 bg-moss py-20 text-cream sm:py-24">
-      <Container className="grid items-center gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-        <div className="order-2 lg:order-1">
-          <Reveal kind="mask">
-            <div className="border border-cream/40 bg-paper p-4 sm:p-5">
-              <div className="border border-ink/20 bg-cream px-4 py-6">
-                <Plate
-                  name="fig"
-                  bare
-                  caption={false}
-                  sizes="(max-width: 1024px) 80vw, 32vw"
-                  imgClassName="mx-auto max-h-[24rem] w-auto object-contain"
-                />
-              </div>
-              <p className="mt-4 text-center">
-                <span className="smallcaps text-ink/55">Pl. III</span>
-                <span className="mx-2 text-ink/30">·</span>
-                <span className="font-display text-[0.9rem] italic text-ink">Ficus carica</span>
-              </p>
-            </div>
-          </Reveal>
+    <section className="relative mt-10 bg-rust text-shell">
+      <Curve className="absolute -top-[69px] left-0 text-rust sm:-top-[109px]" />
+      <Dots className="absolute right-6 top-10 size-32 text-shell/15" />
+
+      <Container className="grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div className="relative">
+          <Photo
+            name="milkPour"
+            shape="blob-b"
+            sizes="(max-width: 1024px) 88vw, 40vw"
+            className="aspect-[4/5] w-full"
+          />
+          <div className="absolute -bottom-5 -right-3 rotate-[6deg] rounded-2xl bg-shell px-4 py-3 text-brown shadow-[0_16px_30px_rgba(61,29,16,0.25)] sm:-right-6">
+            <p className="eyebrow text-brown-mute">Since</p>
+            <p className="display text-[1.4rem] leading-none">2016</p>
+          </div>
         </div>
 
-        <div className="order-1 lg:order-2">
+        <div>
           <Reveal>
-            <p className="smallcaps flex items-center gap-3 text-blush">
-              <span aria-hidden className="h-px w-8 bg-blush/50" />
+            <p className="eyebrow flex items-center gap-3 text-shell/80">
+              <span aria-hidden className="size-2 rounded-full bg-shell" />
               Our story
             </p>
           </Reveal>
           <Reveal delay={0.06}>
-            <h2 className="mt-4 text-[clamp(1.9rem,3.8vw,3rem)] text-cream">{story.title}</h2>
+            <h2 className="display-tight mt-4 text-[clamp(2.1rem,4.6vw,3.6rem)] text-shell">{story.title}</h2>
           </Reveal>
           {story.paragraphs.map((p, i) => (
             <Reveal key={p.slice(0, 20)} delay={0.1 + i * 0.06}>
-              <p className="mt-5 max-w-lg text-[1rem] leading-relaxed text-cream/80">{p}</p>
+              <p className="mt-5 max-w-lg text-[1rem] leading-relaxed text-shell/85">{p}</p>
             </Reveal>
           ))}
 
           <Reveal delay={0.2}>
-            <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-4 border-t border-cream/25 pt-7 sm:grid-cols-4">
+            <dl className="mt-9 grid grid-cols-2 gap-x-8 gap-y-4 border-t border-shell/25 pt-7 sm:grid-cols-4">
               {story.stats.map((stat) => (
                 <div key={stat.label}>
-                  <dt className="prices font-display text-[1.7rem] leading-none text-blush">{stat.value}</dt>
-                  <dd className="smallcaps mt-2 text-[0.58rem] text-cream/60">{stat.label}</dd>
+                  <dt className="prices display text-[1.9rem] leading-none text-shell">{stat.value}</dt>
+                  <dd className="mt-2 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-shell/70">
+                    {stat.label}
+                  </dd>
                 </div>
               ))}
             </dl>
           </Reveal>
 
           <Reveal delay={0.26} className="mt-9">
-            <Button href="/about" variant="outline" className="border-cream/60 text-cream hover:bg-cream hover:text-ink">
+            <Button href="/about" className="bg-shell text-brown hover:bg-brown hover:text-shell">
               Read the whole story
             </Button>
           </Reveal>

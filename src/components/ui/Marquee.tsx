@@ -1,18 +1,17 @@
 import { cn } from "@/lib/cn";
+import { Bean } from "@/components/art/Photos";
 
-/** A printed ribbon: small caps running between two rules, with a fleuron between each item. */
+/** A rust ribbon running across the page. */
 export function Marquee({ items, className }: { items: string[]; className?: string }) {
   const row = [...items, ...items];
 
   return (
-    <div className={cn("rule-double overflow-hidden py-3", className)}>
-      <div className="flex w-max animate-marquee items-center gap-8 whitespace-nowrap">
+    <div className={cn("relative overflow-hidden bg-rust py-3.5 text-shell", className)}>
+      <div className="marquee-track items-center gap-8">
         {row.map((item, i) => (
           <span key={`${item}-${i}`} className="flex items-center gap-8">
-            <span className="smallcaps text-ink/75">{item}</span>
-            <span aria-hidden className="text-brick">
-              ❧
-            </span>
+            <span className="display text-[1.05rem] whitespace-nowrap">{item}</span>
+            <Bean className="w-3 shrink-0 text-shell/60" />
           </span>
         ))}
       </div>

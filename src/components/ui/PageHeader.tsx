@@ -1,4 +1,5 @@
 import { Container } from "@/components/ui/Container";
+import { BeanField, Dots } from "@/components/art/Photos";
 import { cn } from "@/lib/cn";
 
 export function PageHeader({
@@ -15,18 +16,18 @@ export function PageHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <Container as="header" className={cn("pb-10 pt-12 sm:pb-12 sm:pt-16", className)}>
-      <div className="mx-auto max-w-3xl text-center">
-        <p className="script text-3xl text-brick">{eyebrow}</p>
-        <h1 className="mt-3 text-[clamp(2.2rem,4.6vw,3.6rem)]">{title}</h1>
-        <div aria-hidden className="mx-auto mt-6 flex w-40 items-center gap-2">
-          <span className="h-px flex-1 bg-ink/35" />
-          <span className="text-brick">✦</span>
-          <span className="h-px flex-1 bg-ink/35" />
-        </div>
-        {intro && <p className="lede mx-auto mt-6 max-w-xl">{intro}</p>}
+    <header className={cn("relative overflow-hidden pb-12 pt-10 sm:pb-16 sm:pt-14", className)}>
+      <Dots className="absolute -right-6 top-6 hidden size-28 text-brown/25 lg:block" />
+      <BeanField className="inset-0 hidden lg:block" />
+      <Container className="relative">
+        <p className="eyebrow flex items-center gap-3 text-rust">
+          <span aria-hidden className="size-2 rounded-full bg-rust" />
+          {eyebrow}
+        </p>
+        <h1 className="display-tight mt-4 max-w-4xl text-[clamp(2.6rem,6.2vw,4.8rem)] text-brown">{title}</h1>
+        {intro && <p className="mt-5 max-w-xl text-[1.05rem] leading-relaxed text-brown-soft">{intro}</p>}
         {children}
-      </div>
-    </Container>
+      </Container>
+    </header>
   );
 }

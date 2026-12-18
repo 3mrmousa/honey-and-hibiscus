@@ -3,42 +3,40 @@ import { gallery } from "@/content/gallery";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { Plate } from "@/components/art/Art";
+import { Photo } from "@/components/art/Photos";
 
 export function GalleryStrip() {
   return (
-    <section className="py-20 sm:py-24">
+    <section className="py-16 sm:py-24">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <Reveal>
-              <SectionLabel>The plates</SectionLabel>
+              <SectionLabel>In the room</SectionLabel>
             </Reveal>
             <Reveal delay={0.06}>
-              <h2 className="mt-4 text-[clamp(1.9rem,3.8vw,2.9rem)]">A few mornings in here</h2>
+              <h2 className="display-tight mt-4 text-[clamp(2.1rem,4.4vw,3.4rem)] text-brown">A few mornings in here</h2>
             </Reveal>
           </div>
           <Reveal delay={0.1}>
-            <Link
-              href="/gallery"
-              className="font-display text-[0.98rem] italic text-brick underline decoration-brick/40 underline-offset-4 hover:decoration-brick"
-            >
+            <Link href="/gallery" className="text-[0.92rem] font-semibold text-rust underline decoration-rust/30 underline-offset-4 hover:decoration-rust">
               See the whole gallery
             </Link>
           </Reveal>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-5 lg:grid-cols-4">
+        <div className="mt-9 grid grid-cols-2 gap-4 lg:grid-cols-4">
           {gallery.slice(0, 4).map((shot, i) => (
             <Reveal key={shot.caption} kind="scale" delay={i * 0.06}>
-              <Plate
-                name={shot.plate}
-                caption
-                note={shot.caption}
-                sizes="(max-width: 640px) 45vw, 22vw"
-                imgClassName="mx-auto h-52 w-auto object-contain"
-                className="[&_.plate-mount]:h-64 [&_.plate-mount]:grid [&_.plate-mount]:place-items-center"
-              />
+              <figure className="m-0">
+                <Photo
+                  name={shot.photo}
+                  shape={i % 2 === 0 ? "round" : "blob-c"}
+                  sizes="(max-width: 640px) 45vw, 22vw"
+                  className="aspect-[4/5] w-full"
+                />
+                <figcaption className="mt-3 text-[0.85rem] leading-snug text-brown-soft">{shot.caption}</figcaption>
+              </figure>
             </Reveal>
           ))}
         </div>

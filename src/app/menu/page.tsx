@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { DottedRow } from "@/components/ui/DottedRow";
 import { MenuNav } from "@/components/site/MenuNav";
-import { Plate, sectionPlate } from "@/components/art/Art";
+import { Photo, Dots, type PhotoName } from "@/components/art/Photos";
 
 export const metadata: Metadata = {
   title: `Menu — ${site.name}`,
@@ -14,6 +14,14 @@ export const metadata: Metadata = {
 };
 
 const allTags = Object.keys(tagLabels) as Tag[];
+
+/** Which photograph stands beside each menu section. */
+const sectionPhoto: Record<string, PhotoName> = {
+  coffee: "icedCoffee",
+  "not-coffee": "icedLatte",
+  breakfast: "milkPour",
+  sweet: "croissant",
+};
 
 export default function MenuPage() {
   return (
@@ -27,32 +35,29 @@ export default function MenuPage() {
       <MenuNav categories={menu.map((c) => ({ id: c.id, title: c.title }))} />
 
       <Container className="pb-10">
-        <div className="divide-y divide-ink/25">
+        <div className="divide-y divide-brown/15">
           {menu.map((category) => (
-            <section key={category.id} id={category.id} className="scroll-mt-36 py-12 sm:py-16">
-              <div className="grid gap-8 lg:grid-cols-[0.4fr_1fr] lg:gap-16">
+            <section key={category.id} id={category.id} className="scroll-mt-40 py-10 sm:py-14">
+              <div className="grid gap-8 lg:grid-cols-[0.42fr_1fr] lg:gap-16">
                 <div>
                   <Reveal>
-                    <h2 className="text-[clamp(1.8rem,3.2vw,2.5rem)]">{category.title}</h2>
+                    <h2 className="display-tight text-[clamp(1.9rem,3.4vw,2.7rem)] text-brown">{category.title}</h2>
                   </Reveal>
                   <Reveal delay={0.06}>
-                    <p className="mt-3 max-w-xs font-display text-[0.98rem] italic leading-relaxed text-ink-soft">
-                      {category.note}
-                    </p>
+                    <p className="mt-3 max-w-xs text-[0.95rem] leading-relaxed text-brown-soft">{category.note}</p>
                   </Reveal>
                   <Reveal delay={0.1}>
-                    <Plate
-                      name={sectionPlate[category.id] ?? "coffee"}
-                      caption
-                      sizes="(max-width: 1024px) 70vw, 24vw"
-                      className="mt-7 hidden max-w-[15rem] lg:block"
-                      imgClassName="mx-auto max-h-64 w-auto object-contain"
+                    <Photo
+                      name={sectionPhoto[category.id] ?? "icedCoffee"}
+                      shape="blob-c"
+                      sizes="(max-width: 1024px) 70vw, 26vw"
+                      className="mt-6 hidden aspect-[4/5] w-full max-w-[17rem] lg:block"
                     />
                   </Reveal>
                 </div>
 
                 <Reveal delay={0.08}>
-                  <ul className="divide-y divide-ink/15">
+                  <ul className="divide-y divide-brown/10">
                     {category.dishes.map((dish) => (
                       <DottedRow key={dish.name} dish={dish} currency={site.currency} />
                     ))}
@@ -64,27 +69,27 @@ export default function MenuPage() {
         </div>
 
         <Reveal>
-          <div className="card-paper mt-6">
-            <div aria-hidden className="gingham-soft h-2.5" />
-            <div className="grid gap-8 p-8 sm:grid-cols-[1fr_0.9fr] sm:p-10">
+          <div className="card relative mt-6 overflow-hidden">
+            <Dots className="absolute -right-4 -top-6 size-28 text-brown/12" />
+            <div className="grid gap-8 p-7 sm:grid-cols-[1fr_0.9fr] sm:p-10">
               <div>
-                <h2 className="text-[1.6rem]">Good to know</h2>
+                <h2 className="display text-[1.7rem] text-brown">Good to know</h2>
                 <ul className="mt-4 space-y-2.5">
                   {menuNotes.map((note) => (
-                    <li key={note} className="flex gap-3 text-[1rem] leading-relaxed text-ink-soft">
-                      <span aria-hidden className="mt-1 text-brick">
-                        ✦
-                      </span>
+                    <li key={note} className="flex gap-3 text-[0.95rem] leading-relaxed text-brown-soft">
+                      <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-rust" />
                       {note}
                     </li>
                   ))}
                 </ul>
               </div>
-              <dl className="grid grid-cols-2 gap-x-6 gap-y-3 self-start border-t border-ink/20 pt-6 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0">
+              <dl className="grid grid-cols-2 gap-x-6 gap-y-3 self-start border-t border-brown/15 pt-6 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0">
                 {allTags.map((tag) => (
                   <div key={tag} className="flex items-baseline gap-2">
-                    <dt className="smallcaps border border-ink/30 px-1.5 py-0.5 text-[0.52rem] text-ink/70">{tag}</dt>
-                    <dd className="font-display text-[0.9rem] italic text-ink-soft">{tagLabels[tag]}</dd>
+                    <dt className="rounded-full bg-brown/10 px-2 py-0.5 text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-brown-soft">
+                      {tag}
+                    </dt>
+                    <dd className="text-[0.88rem] text-brown-soft">{tagLabels[tag]}</dd>
                   </div>
                 ))}
               </dl>
