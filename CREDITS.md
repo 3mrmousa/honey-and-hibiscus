@@ -30,6 +30,7 @@ reads as a single shoot rather than a stock collage.
 | `cardamom-bun.jpg` | Home signature — Cardamom bun | https://www.pexels.com/photo/9727093/ |
 | `honey-cake.jpg` | Home signature — Honey cake | https://www.pexels.com/photo/15913166/ |
 | `croissant.jpg` | Menu — Sweet things | https://www.pexels.com/photo/4828349/ |
+| `bun-cut.webp` | Home — floating cut-out by the signatures | https://www.pexels.com/photo/9727093/ (same photo as `cardamom-bun.jpg`, background removed) |
 
 ## Replacing a photograph
 

@@ -14,8 +14,14 @@ const signaturePhoto: Record<string, PhotoName> = {
 
 export function Signatures() {
   return (
-    <section className="py-16 sm:py-24">
-      <Container>
+    <section className="relative py-16 sm:py-24">
+      <Photo
+        name="bunCut"
+        shape="none"
+        sizes="18vw"
+        className="pointer-events-none absolute right-4 top-2 hidden w-48 rotate-[7deg] lg:block"
+      />
+      <Container className="relative">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <Reveal>

@@ -32,7 +32,8 @@ export type PhotoName =
 
   | "cardamomBun"
   | "honeyCake"
-  | "croissant";
+  | "croissant"
+  | "bunCut";
 
 type PhotoInfo = { src: string; width: number; height: number; alt: string };
 
@@ -54,6 +55,7 @@ export const PHOTOS: Record<PhotoName, PhotoInfo> = {
   takeawayCup: { src: "/photos/takeaway-cup.jpg", width: 667, height: 1000, alt: "A takeaway cup of iced coffee" },
   cardamomBun: { src: "/photos/cardamom-bun.jpg", width: 1200, height: 900, alt: "Cardamom buns, rolled and baked" },
   honeyCake: { src: "/photos/honey-cake.jpg", width: 873, height: 1200, alt: "A slice of layered honey cake" },
+  bunCut: { src: "/photos/bun-cut.webp", width: 1343, height: 876, alt: "A tray of cardamom buns, cut out" },
   croissant: { src: "/photos/croissant.jpg", width: 1000, height: 666, alt: "A croissant on a pale pedestal" },
 };
 
@@ -62,7 +64,7 @@ type PhotoProps = {
   className?: string;
   imgClassName?: string;
   /** The mask the photo is cut into. */
-  shape?: "round" | "blob-a" | "blob-b" | "blob-c" | "arch" | "pill";
+  shape?: "round" | "blob-a" | "blob-b" | "blob-c" | "arch" | "pill" | "none";
   sizes?: string;
   priority?: boolean;
 };
@@ -74,6 +76,7 @@ const SHAPES: Record<NonNullable<PhotoProps["shape"]>, string> = {
   "blob-c": "blob-c",
   arch: "arch",
   pill: "rounded-full",
+  none: "bg-transparent",
 };
 
 export function Photo({ name, className, imgClassName, shape = "round", sizes = "(max-width: 768px) 90vw, 40vw", priority = false }: PhotoProps) {
@@ -87,7 +90,7 @@ export function Photo({ name, className, imgClassName, shape = "round", sizes = 
         height={photo.height}
         sizes={sizes}
         priority={priority}
-        className={cn("size-full object-cover", imgClassName)}
+        className={cn(shape === "none" ? "size-full object-contain" : "size-full object-cover", imgClassName)}
       />
     </div>
   );
