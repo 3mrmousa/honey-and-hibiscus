@@ -3,12 +3,11 @@
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { ArrowDownRight } from "lucide-react";
 import { hero, site } from "@/content/site";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import { Stamp } from "@/components/ui/Stamp";
-import { Art } from "@/components/art/Art";
+import { SectionLabel } from "@/components/ui/SectionLabel";
+import { Plate } from "@/components/art/Art";
 
 gsap.registerPlugin(useGSAP);
 
@@ -19,83 +18,88 @@ export function Hero() {
     () => {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
 
-      tl.from("[data-hero-line]", { yPercent: 115, duration: 1, stagger: 0.09 })
-        .from("[data-hero-fade]", { y: 20, opacity: 0, duration: 0.7, stagger: 0.1 }, "-=0.6")
-        .from("[data-hero-photo]", { yPercent: 8, opacity: 0, duration: 1.1, ease: "back.out(1.2)" }, 0.1)
-        .from("[data-hero-prop]", { scale: 0.4, opacity: 0, rotate: -12, duration: 0.8, stagger: 0.07, ease: "back.out(1.7)" }, 0.5)
-        .from("[data-hero-stamp]", { scale: 0.4, rotate: -40, opacity: 0, duration: 0.8, ease: "back.out(1.7)" }, 0.9);
+      tl.from("[data-hero-line]", { yPercent: 110, duration: 0.95, stagger: 0.08 })
+        .from("[data-hero-fade]", { y: 16, opacity: 0, duration: 0.7, stagger: 0.09 }, "-=0.55")
+        .from("[data-hero-plate]", { opacity: 0, y: 24, duration: 1 }, 0.05)
+        .from("[data-hero-stamp]", { opacity: 0, scale: 0.85, rotate: -18, duration: 0.7 }, 0.6);
     },
     { scope: root },
   );
 
   return (
-    <section ref={root} className="relative overflow-hidden pb-16 pt-6 sm:pb-24 sm:pt-10">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-32 -top-40 size-[32rem] rounded-full bg-butter/70 blur-[90px]"
-      />
-      <Container className="relative grid items-center gap-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12">
+    <section ref={root} className="relative pb-16 pt-10 sm:pb-24 sm:pt-14">
+      <Container className="grid items-center gap-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
         <div>
-          <p data-hero-fade className="eyebrow inline-block rounded-full border-[3px] border-ink bg-marigold px-4 py-1.5">
-            {hero.eyebrow}
-          </p>
+          <div data-hero-fade>
+            <SectionLabel>{hero.eyebrow}</SectionLabel>
+          </div>
 
-          <h1 className="mt-6 text-[clamp(2.7rem,5.2vw,4.6rem)] leading-[0.9]">
-            {hero.title.map((line) => (
-              <span key={line} className="block overflow-hidden pb-[0.08em]">
-                <span data-hero-line className="block">
+          <h1 className="mt-6 font-display text-[clamp(2.5rem,5.4vw,4.4rem)] leading-[0.97]">
+            {hero.title.map((line, i) => (
+              <span key={line} className="block overflow-hidden pb-[0.06em]">
+                <span data-hero-line className={i === 2 ? "block italic text-brick" : "block"}>
                   {line}
                 </span>
               </span>
             ))}
           </h1>
 
-          <p data-hero-fade className="mt-7 max-w-md text-base font-semibold leading-relaxed text-ink-soft">
+          <p data-hero-fade className="lede mt-7 max-w-[27rem]">
             {hero.intro}
           </p>
 
-          <div data-hero-fade className="mt-9 flex flex-wrap items-center gap-4">
+          <div data-hero-fade className="mt-9 flex flex-wrap items-center gap-3">
             <Button href={hero.primaryCta.href}>{hero.primaryCta.label}</Button>
             <Button href={hero.secondaryCta.href} variant="outline">
               {hero.secondaryCta.label}
             </Button>
           </div>
 
-          <div
-            data-hero-fade
-            className="mt-10 flex items-center gap-3 rounded-full border-[3px] border-ink bg-cream px-5 py-3 text-sm font-bold sm:w-fit"
-          >
-            <ArrowDownRight className="size-4 text-terracotta" />
-            <p>
-              Open today <span className="text-terracotta">{site.hours[0].time}</span> · {site.tagline}
-            </p>
+          <div data-hero-fade className="rule-hair mt-10 flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-4">
+            <span className="smallcaps text-ink/50">Open today</span>
+            <span className="prices font-display text-[1.15rem]">{site.hours[0].time}</span>
+            <span aria-hidden className="text-ink/30">
+              ·
+            </span>
+            <span className="font-display text-[1.02rem] italic text-ink-soft">{site.tagline}</span>
           </div>
         </div>
 
-        {/* The illustrated window: everything here is drawn in src/components/art */}
-        <div className="relative">
-          <div
-            data-hero-photo
-            className="relative aspect-4/5 overflow-hidden rounded-[2.5rem] border-4 border-ink bg-sky shadow-[10px_10px_0_0_var(--color-ink)]"
-          >
-            <span data-hero-prop className="absolute start-5 top-5 w-20 animate-wobble sm:w-24"><Art name="sun" className="w-full" /></span>
-            <Art name="sparkle" className="absolute end-8 top-8 w-9" />
-            <span data-hero-prop className="absolute left-1/2 top-[14%] w-[74%] -translate-x-1/2"><Art name="shop" className="w-full" /></span>
-            <span data-hero-prop className="absolute bottom-[18%] start-2 w-24 sm:w-28"><Art name="plant" className="w-full" /></span>
-            <span data-hero-prop className="absolute bottom-[17%] end-3 w-20 sm:w-24"><Art name="cat" className="w-full" /></span>
-            <span data-hero-prop className="absolute bottom-[24%] left-[40%] w-20 rotate-6 sm:w-24"><Art name="cup" className="w-full" /></span>
-            <Art name="sparkle" className="absolute end-6 top-[46%] w-7" />
-
-            <div aria-hidden className="absolute inset-x-0 bottom-0 h-[16%] border-t-4 border-ink bg-moss" />
+        {/* The plate: a public-domain botanical engraving, mounted like a book plate. */}
+        <div data-hero-plate className="relative mx-auto w-full max-w-[26rem] lg:max-w-none">
+          <div className="frame-ornate bg-cream p-4 sm:p-5">
+            <div className="border border-ink/20 px-3 py-4 sm:px-5 sm:py-6">
+              <Plate
+                name="hibiscus"
+                bare
+                caption={false}
+                priority
+                sizes="(max-width: 1024px) 80vw, 40vw"
+                imgClassName="mx-auto max-h-[27rem] w-auto object-contain"
+              />
+              <p className="mt-4 text-center">
+                <span className="smallcaps text-ink/55">Pl. I</span>
+                <span className="mx-2 text-ink/30">·</span>
+                <span className="font-display text-[0.9rem] italic">Hibiscus rosa-sinensis</span>
+              </p>
+            </div>
           </div>
 
-          <div data-hero-stamp className="absolute -end-4 -top-6 sm:-end-7">
-            <Stamp {...site.stamp} className="rotate-12" />
+          <div data-hero-stamp className="absolute -end-3 -top-7 sm:-end-6">
+            <div className="grid size-24 place-items-center rounded-full border border-brick/60 bg-cream text-center sm:size-28">
+              <div className="grid size-[4.6rem] place-items-center rounded-full border border-brick/35 sm:size-[5.4rem]">
+                <span className="smallcaps text-[0.5rem] tracking-[0.2em] text-brick/80">Est.</span>
+                <span className="prices font-display text-lg leading-none text-brick">2016</span>
+                <span className="smallcaps text-[0.5rem] tracking-[0.18em] text-brick/70">Zamalek</span>
+              </div>
+            </div>
           </div>
 
-          <p className="absolute -bottom-12 end-2 font-script text-3xl text-terracotta">see you inside!</p>
+          <p className="mt-5 text-center font-display text-[1.05rem] italic text-ink-soft">
+            the courtyard, open at eight
+          </p>
         </div>
       </Container>
     </section>

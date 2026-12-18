@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Clock, Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { site, visit } from "@/content/site";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Reveal } from "@/components/ui/Reveal";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ContactForm } from "@/components/site/ContactForm";
+import { Plate } from "@/components/art/Art";
 
 export const metadata: Metadata = {
   title: `Visit — ${site.name}`,
@@ -18,116 +19,90 @@ export default function ContactPage() {
 
       <Container className="pb-20">
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
-          <div className="space-y-8">
+          <div className="space-y-9">
             <Reveal>
-              <div className="rounded-[1.75rem] border-[3px] border-ink bg-cream p-7 shadow-[5px_5px_0_0_var(--color-ink)]">
-                <div className="flex gap-4">
-                  <MapPin className="mt-0.5 size-5 shrink-0 text-terracotta" />
-                  <div>
-                    <p className="eyebrow text-ink/50">Address</p>
-                    <p className="mt-1 text-base text-ink">
-                      {site.address.line1}, {site.address.line2}
-                    </p>
-                    <a
-                      href={site.address.mapUrl}
-                      className="mt-2 inline-block text-sm font-semibold text-terracotta underline decoration-1 underline-offset-4"
-                    >
-                      Open in maps
-                    </a>
-                  </div>
-                </div>
+              <div>
+                <SectionLabel>Address</SectionLabel>
+                <p className="mt-3 font-display text-[1.25rem] leading-snug">
+                  {site.address.line1}, {site.address.line2}
+                </p>
+                <a
+                  href={site.address.mapUrl}
+                  className="mt-2 inline-block font-display text-[0.98rem] italic text-brick underline decoration-brick/40 underline-offset-4 hover:decoration-brick"
+                >
+                  Open in maps
+                </a>
               </div>
             </Reveal>
 
             <Reveal delay={0.06}>
-              <div className="rounded-[1.75rem] border-[3px] border-ink bg-cream p-7 shadow-[5px_5px_0_0_var(--color-ink)]">
-                <div className="flex gap-4">
-                  <Clock className="mt-0.5 size-5 shrink-0 text-terracotta" />
-                  <div className="w-full">
-                    <p className="eyebrow text-ink/50">Hours</p>
-                    <ul className="mt-2 space-y-2 text-sm">
-                      {site.hours.map((h) => (
-                        <li key={h.days} className="flex justify-between gap-6 border-b border-ink/10 pb-2">
-                          <span className="text-ink-soft">{h.days}</span>
-                          <span className="tabular-nums text-ink">{h.time}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="mt-3 text-xs text-ink/55">{visit.note}</p>
-                  </div>
-                </div>
+              <div className="rule pt-6">
+                <SectionLabel>Hours</SectionLabel>
+                <ul className="mt-3 space-y-1.5">
+                  {site.hours.map((h) => (
+                    <li key={h.days} className="leader">
+                      <span className="font-display text-[1.05rem] italic text-ink-soft">{h.days}</span>
+                      <span aria-hidden className="leader-fill" />
+                      <span className="prices font-display text-[1.08rem]">{h.time}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 font-display text-[0.92rem] italic text-ink/60">{visit.note}</p>
               </div>
             </Reveal>
 
             <Reveal delay={0.1}>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <a
-                  href={`tel:${site.phone.replace(/\s/g, "")}`}
-                  className="flex items-center gap-3 rounded-2xl border-[3px] border-ink bg-cream px-5 py-4 font-display text-sm font-semibold transition-colors hover:bg-butter"
-                >
-                  <Phone className="size-4 text-terracotta" />
-                  {site.phone}
-                </a>
-                <a
-                  href={`mailto:${site.email}`}
-                  className="flex items-center gap-3 rounded-2xl border-[3px] border-ink bg-cream px-5 py-4 font-display text-sm font-semibold transition-colors hover:bg-butter"
-                >
-                  <Mail className="size-4 text-terracotta" />
-                  {site.email}
-                </a>
-                <a
-                  href={site.socials[0].href}
-                  className="flex items-center gap-3 rounded-2xl border-[3px] border-ink bg-cream px-5 py-4 font-display text-sm font-semibold transition-colors hover:bg-butter"
-                >
-                  <Instagram className="size-4 text-terracotta" />
-                  {site.socials[0].label}
-                </a>
-                <a
-                  href={`https://wa.me/${site.whatsapp.replace(/\D/g, "")}`}
-                  className="flex items-center gap-3 rounded-2xl border-[3px] border-ink bg-cream px-5 py-4 font-display text-sm font-semibold transition-colors hover:bg-butter"
-                >
-                  <Phone className="size-4 text-terracotta" />
-                  WhatsApp
-                </a>
+              <div className="rule grid gap-4 pt-6 sm:grid-cols-2">
+                <div>
+                  <p className="smallcaps text-ink/45">Call ahead</p>
+                  <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="mt-1.5 block font-display text-[1.05rem] hover:text-brick">
+                    {site.phone}
+                  </a>
+                </div>
+                <div>
+                  <p className="smallcaps text-ink/45">Write</p>
+                  <a href={`mailto:${site.email}`} className="mt-1.5 block font-display text-[1.05rem] hover:text-brick">
+                    {site.email}
+                  </a>
+                </div>
+                <div>
+                  <p className="smallcaps text-ink/45">Instagram</p>
+                  <a href={site.socials[0].href} className="mt-1.5 block font-display text-[1.05rem] hover:text-brick">
+                    {site.socials[0].label}
+                  </a>
+                </div>
+                <div>
+                  <p className="smallcaps text-ink/45">WhatsApp</p>
+                  <a
+                    href={`https://wa.me/${site.whatsapp.replace(/\D/g, "")}`}
+                    className="mt-1.5 block font-display text-[1.05rem] hover:text-brick"
+                  >
+                    {site.phone}
+                  </a>
+                </div>
               </div>
             </Reveal>
 
             <Reveal delay={0.14}>
-              {/* A drawn map card instead of an embedded map: no API key, no
-                  third-party frame, and it always loads. */}
-              <a
-                href={site.address.mapUrl}
-                className="group relative block overflow-hidden rounded-[1.75rem] border-[3px] border-ink bg-blush/70 p-7 shadow-[5px_5px_0_0_var(--color-ink)] transition-transform hover:-translate-y-0.5"
-              >
-                <div
-                  aria-hidden
-                  className="absolute inset-0 opacity-40"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(to right, rgba(36,27,18,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(36,27,18,0.12) 1px, transparent 1px)",
-                    backgroundSize: "38px 38px",
-                  }}
-                />
-                <div className="relative flex items-start justify-between gap-6">
-                  <div>
-                    <p className="eyebrow text-ink/50">Find the green door</p>
-                    <p className="mt-2 font-display text-2xl leading-tight">
-                      {site.address.line1}
-                      <br />
-                      {site.address.line2}
-                    </p>
-                    <p className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-terracotta">
-                      Open in maps
-                      <span aria-hidden className="transition-transform group-hover:translate-x-1">
-                        &rarr;
-                      </span>
-                    </p>
-                  </div>
-                  <span aria-hidden className="mt-1 flex size-11 shrink-0 items-center justify-center rounded-full bg-terracotta text-cream">
-                    <MapPin className="size-5" />
-                  </span>
+              <div className="frame-ornate bg-cream p-4">
+                <div className="border border-ink/20 px-4 py-5">
+                  <Plate
+                    name="orange"
+                    bare
+                    caption={false}
+                    sizes="(max-width: 1024px) 80vw, 36vw"
+                    imgClassName="mx-auto max-h-64 w-auto object-contain"
+                  />
                 </div>
-              </a>
+                <p className="mt-3 pb-1 text-center">
+                  <span className="smallcaps text-ink/55">Pl. VI</span>
+                  <span className="mx-2 text-ink/30">·</span>
+                  <span className="font-display text-[0.9rem] italic text-ink">Citrus aurantium</span>
+                </p>
+              </div>
+              <p className="mt-4 text-center font-display text-[0.95rem] italic text-ink/60">
+                Two minutes from the Zamalek metro, behind the old cinema.
+              </p>
             </Reveal>
           </div>
 

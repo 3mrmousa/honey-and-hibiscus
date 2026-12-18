@@ -1,11 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
 import { site } from "@/content/site";
-
-const field =
-  "w-full rounded-xl border-[3px] border-ink bg-paper px-4 py-3 text-sm font-semibold outline-none transition-colors focus:bg-butter/50";
 
 /**
  * A table request form with no backend. It opens the visitor's mail app with
@@ -33,63 +29,65 @@ export function ContactForm() {
   }
 
   return (
-    <div className="rounded-[1.75rem] border-[3px] border-ink bg-cream p-7 shadow-[5px_5px_0_0_var(--color-ink)] sm:p-9">
-      <h2 className="text-2xl">Ask for a table</h2>
-      <p className="mt-2 text-sm font-semibold leading-relaxed text-ink-soft">
-        We keep four tables for walk-ins and take requests for six or more. Tell us when, and we will write back the
-        same day.
-      </p>
+    <div className="card-paper">
+      <div aria-hidden className="gingham-soft h-2.5" />
+      <div className="p-7 sm:p-9">
+        <h2 className="text-[1.7rem]">Ask for a table</h2>
+        <p className="mt-2 font-display text-[1rem] italic leading-relaxed text-ink-soft">
+          We keep four tables for walk-ins and take requests for six or more. Tell us when, and we will write back the
+          same day.
+        </p>
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-        <div className="grid gap-4 sm:grid-cols-2">
+        <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+          <div className="grid gap-5 sm:grid-cols-2">
+            <label className="block">
+              <span className="smallcaps text-ink/45">Name</span>
+              <input name="name" required className="field mt-1" placeholder="Your name" />
+            </label>
+            <label className="block">
+              <span className="smallcaps text-ink/45">Phone</span>
+              <input name="phone" required className="field mt-1" placeholder="+20 ..." />
+            </label>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2">
+            <label className="block">
+              <span className="smallcaps text-ink/45">How many</span>
+              <select name="people" className="field mt-1" defaultValue="2">
+                {["2", "3", "4", "5", "6", "7", "8+"].map((n) => (
+                  <option key={n} value={n}>
+                    {n} people
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="block">
+              <span className="smallcaps text-ink/45">When</span>
+              <input name="when" required type="datetime-local" className="field mt-1" />
+            </label>
+          </div>
+
           <label className="block">
-            <span className="eyebrow text-ink/50">Name</span>
-            <input name="name" required className={`${field} mt-2`} placeholder="Your name" />
+            <span className="smallcaps text-ink/45">Anything we should know</span>
+            <textarea
+              name="message"
+              rows={3}
+              className="field mt-1 resize-none"
+              placeholder="Birthday, buggy, allergies..."
+            />
           </label>
-          <label className="block">
-            <span className="eyebrow text-ink/50">Phone</span>
-            <input name="phone" required className={`${field} mt-2`} placeholder="+20 ..." />
-          </label>
-        </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <label className="block">
-            <span className="eyebrow text-ink/50">How many</span>
-            <select name="people" className={`${field} mt-2`} defaultValue="2">
-              {["2", "3", "4", "5", "6", "7", "8+"].map((n) => (
-                <option key={n} value={n}>
-                  {n} people
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="block">
-            <span className="eyebrow text-ink/50">When</span>
-            <input name="when" required type="datetime-local" className={`${field} mt-2`} />
-          </label>
-        </div>
+          <button type="submit" className="btn w-full">
+            Send the request
+          </button>
 
-        <label className="block">
-          <span className="eyebrow text-ink/50">Anything we should know</span>
-          <textarea name="message" rows={3} className={`${field} mt-2 resize-none`} placeholder="Birthday, buggy, allergies..." />
-        </label>
-
-        <button
-          type="submit"
-          className="group inline-flex w-full items-center justify-center gap-2 rounded-full border-[3px] border-ink bg-terracotta px-6 py-3.5 font-display text-sm font-bold text-cream shadow-[4px_4px_0_0_var(--color-ink)] transition-transform hover:-translate-y-0.5"
-        >
-          Send the request
-          <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-        </button>
-
-        {sent ? (
-          <p className="text-xs font-semibold text-ink/70">
-            Your mail app should have opened with the request. If nothing happened, write to {site.email}.
+          <p className="text-[0.82rem] leading-relaxed text-ink/60">
+            {sent
+              ? `Your mail app should have opened with the request. If nothing happened, write to ${site.email}.`
+              : "This opens your email app. Nothing is stored on the site."}
           </p>
-        ) : (
-          <p className="text-xs font-semibold text-ink/60">This opens your email app. Nothing is stored on the site.</p>
-        )}
-      </form>
+        </form>
+      </div>
     </div>
   );
 }

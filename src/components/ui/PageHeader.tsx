@@ -1,38 +1,32 @@
 import { Container } from "@/components/ui/Container";
-import { SectionLabel } from "@/components/ui/SectionLabel";
-import { Reveal } from "@/components/ui/Reveal";
-import { Art } from "@/components/art/Art";
+import { cn } from "@/lib/cn";
 
-/** The opening block of every inner page. */
 export function PageHeader({
   eyebrow,
   title,
   intro,
+  className,
   children,
 }: {
   eyebrow: string;
   title: string;
   intro?: string;
+  className?: string;
   children?: React.ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden pb-10 pt-10 sm:pb-14 sm:pt-16">
-      <Art name="sparkle" className="pointer-events-none absolute end-10 top-10 w-10 rotate-12 sm:w-14" />
-      <Art name="squiggle" className="pointer-events-none absolute end-6 top-32 hidden w-28 opacity-70 lg:block" />
-      <Container className="relative">
-        <Reveal>
-          <SectionLabel>{eyebrow}</SectionLabel>
-        </Reveal>
-        <Reveal delay={0.06}>
-          <h1 className="mt-6 max-w-3xl text-[clamp(2.4rem,5vw,4rem)]">{title}</h1>
-        </Reveal>
-        {intro ? (
-          <Reveal delay={0.12}>
-            <p className="mt-6 max-w-xl text-base font-semibold leading-relaxed text-ink-soft">{intro}</p>
-          </Reveal>
-        ) : null}
+    <Container as="header" className={cn("pb-10 pt-12 sm:pb-12 sm:pt-16", className)}>
+      <div className="mx-auto max-w-3xl text-center">
+        <p className="script text-3xl text-brick">{eyebrow}</p>
+        <h1 className="mt-3 text-[clamp(2.2rem,4.6vw,3.6rem)]">{title}</h1>
+        <div aria-hidden className="mx-auto mt-6 flex w-40 items-center gap-2">
+          <span className="h-px flex-1 bg-ink/35" />
+          <span className="text-brick">✦</span>
+          <span className="h-px flex-1 bg-ink/35" />
+        </div>
+        {intro && <p className="lede mx-auto mt-6 max-w-xl">{intro}</p>}
         {children}
-      </Container>
-    </section>
+      </div>
+    </Container>
   );
 }

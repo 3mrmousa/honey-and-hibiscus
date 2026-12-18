@@ -1,18 +1,26 @@
 import { cn } from "@/lib/cn";
 
-/** The small label that opens a section: a sticker with a dashed edge. */
-export function SectionLabel({ children, className }: { children: React.ReactNode; className?: string }) {
+/** A small-caps label with a rule running out to each side, like a printed heading. */
+export function SectionLabel({
+  children,
+  className,
+  align = "start",
+}: {
+  children: React.ReactNode;
+  className?: string;
+  align?: "start" | "center";
+}) {
   return (
     <p
       className={cn(
-        "eyebrow inline-flex items-center gap-2 rounded-full border-[3px] border-ink bg-butter px-4 py-1.5 text-ink",
+        "flex items-center gap-3 text-brick",
+        align === "center" && "justify-center",
         className,
       )}
     >
-      <span aria-hidden className="text-terracotta">
-        ✺
-      </span>
-      {children}
+      <span aria-hidden className="h-px w-8 bg-brick/45" />
+      <span className="smallcaps">{children}</span>
+      {align === "center" && <span aria-hidden className="h-px w-8 bg-brick/45" />}
     </p>
   );
 }

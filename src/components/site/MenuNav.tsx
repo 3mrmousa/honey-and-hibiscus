@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 import { Container } from "@/components/ui/Container";
 
-/** Sticky chips that jump between menu sections and follow the scroll. */
+/** Printed tabs that jump between menu sections and follow the scroll. */
 export function MenuNav({ categories }: { categories: { id: string; title: string }[] }) {
   const [active, setActive] = useState(categories[0]?.id);
 
@@ -28,15 +28,17 @@ export function MenuNav({ categories }: { categories: { id: string; title: strin
   }, [categories]);
 
   return (
-    <div className="sticky top-20 z-40 border-y-[3px] border-ink bg-paper">
-      <Container className="flex gap-2 overflow-x-auto py-3">
+    <div className="sticky top-[4.6rem] z-40 border-y border-ink/30 bg-paper/95 backdrop-blur-[2px]">
+      <Container className="flex gap-6 overflow-x-auto py-3">
         {categories.map((c) => (
           <a
             key={c.id}
             href={`#${c.id}`}
             className={cn(
-              "whitespace-nowrap rounded-full border-[3px] border-ink px-4 py-2 font-display text-sm font-semibold transition-colors",
-              active === c.id ? "bg-terracotta text-cream" : "bg-cream text-ink hover:bg-butter",
+              "smallcaps whitespace-nowrap border-b pb-1 transition-colors",
+              active === c.id
+                ? "border-brick text-ink"
+                : "border-transparent text-ink/55 hover:border-ink/30 hover:text-ink",
             )}
           >
             {c.title}

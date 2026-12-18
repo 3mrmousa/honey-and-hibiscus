@@ -1,30 +1,42 @@
 import { money } from "@/lib/format";
+import { site } from "@/content/site";
 import { tagLabels, type Dish } from "@/content/menu";
+import { cn } from "@/lib/cn";
 
-/** One menu line: name, dotted leader, price. */
-export function DottedRow({ dish, currency, showTags = true }: { dish: Dish; currency: string; showTags?: boolean }) {
+/** One line of the menu: name, dotted leader, price. */
+export function DottedRow({
+  dish,
+  currency,
+  showTags = true,
+  className,
+}: {
+  dish: Dish;
+  currency: string;
+  showTags?: boolean;
+  className?: string;
+}) {
   return (
-    <li className="group py-3">
-      <div className="flex items-baseline gap-3">
-        <h3 className="min-w-0 font-display text-lg font-semibold text-ink transition-colors group-hover:text-terracotta">
-          {dish.name}
-        </h3>
+    <li className={cn("py-3.5", className)}>
+      <div className="leader">
+        <span className="font-display text-[1.12rem] leading-tight">{dish.name}</span>
         {showTags &&
           dish.tags?.map((tag) => (
-          <span
-            key={tag}
-            title={tagLabels[tag]}
-            className="rounded-full border-2 border-ink bg-butter px-2 py-px text-[0.55rem] font-bold uppercase tracking-wider text-ink"
-          >
-            {tag}
-          </span>
-        ))}
-        <span aria-hidden className="rule-dotted mx-1 flex-1 translate-y-[-4px]" />
-        <span className="shrink-0 whitespace-nowrap font-display text-lg font-bold tabular-nums text-ink">
-          {money(dish.price, currency)}
+            <abbr
+              key={tag}
+              title={tagLabels[tag]}
+              className="smallcaps cursor-help border border-ink/25 px-1 py-px text-[0.55rem] tracking-[0.12em] text-ink/55 no-underline"
+            >
+              {tag}
+            </abbr>
+          ))}
+        <span aria-hidden className="leader-fill" />
+        <span className="prices shrink-0 text-[1.02rem]">
+          {money(dish.price, currency || site.currency)}
         </span>
       </div>
-      <p className="mt-1 max-w-prose text-sm font-semibold leading-relaxed text-ink-soft">{dish.description}</p>
+      <p className="mt-1 max-w-prose font-display text-[0.95rem] italic leading-snug text-ink-soft">
+        {dish.description}
+      </p>
     </li>
   );
 }

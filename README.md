@@ -1,8 +1,8 @@
 # Honey & Hibiscus
 
-A multi-page café website template. Drawn, not photographed: every food item, plant, cat and coffee cup is a hand-drawn SVG in the repo, set in bold flat colour with thick ink outlines, chunky rounded type, sticker badges and a paper grain.
+An illustrated-print café website template. Every picture on the site is a public-domain plate (hand-coloured botanical engravings and 19th-century paintings), kept in the repo, graded to one palette and mounted on cream paper like a print in a book. Cream stock, ink rules, dotted leaders, gingham and stripe borders, hand-lettered display type.
 
-Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, **GSAP** (with `@gsap/react`), **Lenis** smooth scrolling and **lucide-react** icons. No photography and no image files: the illustrations are SVG components filled with the same colour variables as the rest of the site.
+Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, **GSAP** (with `@gsap/react`), **Lenis** smooth scrolling and **lucide-react** icons. The plates are stored locally as WebP files in `public/plates/` and listed in `CREDITS.md` with their source and licence.
 
 - **Live demo:** https://honey-hibiscus.vercel.app
 - **Pages:** Home · Menu · Our story · Gallery · Visit
@@ -34,9 +34,10 @@ Everything a café owner would want to edit lives in four small files. You shoul
 | Café name, tagline, address, phone, hours, socials, homepage copy | `src/content/site.ts` |
 | The menu: categories, dishes, prices, dietary tags | `src/content/menu.ts` |
 | The gallery captions | `src/content/gallery.ts` |
-| The drawings | `src/components/art/Art.tsx` (one component per drawing) |
-| Which drawing goes in each gallery tile | the `art` field in `src/content/gallery.ts` |
-| Which drawing appears beside a menu item | `dishArt` at the bottom of `src/components/art/Art.tsx` |
+| The plates: which picture, its number and its caption | `src/components/art/Art.tsx` (the `PLATES` map) |
+| Which plate goes in each gallery tile | the `plate` field in `src/content/gallery.ts` |
+| Which plate appears beside a menu section or dish | `sectionPlate` and `dishPlate` at the bottom of `src/components/art/Art.tsx` |
+| The pictures themselves | `public/plates/` (one `.webp` per plate) |
 | Colours, fonts, spacing, the paper texture | `src/app/globals.css` |
 | Page titles and meta descriptions | each page's `metadata` export in `src/app/*/page.tsx` |
 
@@ -55,15 +56,27 @@ Everything a café owner would want to edit lives in four small files. You shoul
 
 Add a dish by adding an object. Add a section by adding a category to the `menu` array; the menu page and its sticky category nav both read from it.
 
-### The drawings
+### The plates
 
-Every illustration is a small SVG component in `src/components/art/Art.tsx`: a cup with a face, a croissant, a cake, a cat, a plant, the shop front, a sun, sparkles. They use the palette variables, so they change colour with the site.
+Every picture is a public-domain print kept in `public/plates/` as a WebP with a transparent background, graded to the site palette. `CREDITS.md` lists where each one came from and its licence. Nothing is hotlinked, so the site keeps working if the source archives change.
 
-- **To change a drawing**, edit its component in that file.
-- **To use a different drawing somewhere**, change the `art` name in `src/content/gallery.ts`, or the entry in `dishArt` for a menu item.
-- **To add a drawing**, write a component with a `viewBox="0 0 200 200"`, use the shared `common` stroke settings, then add it to the `ART` map.
+The `PLATES` map in `src/components/art/Art.tsx` is the whole picture library:
 
-There are no image files in the repo, so nothing to optimise, compress or hotlink.
+```ts
+hibiscus: {
+  src: "/plates/hibiscus.webp",
+  width: 505, height: 900,   // the file's real pixel size
+  label: "Hibiscus rosa-sinensis",
+  number: "Pl. I",
+  alt: "Hand-coloured engraving of a red hibiscus flower",
+}
+```
+
+- **To change a picture**, drop a new file in `public/plates/` and point `src`, `width` and `height` at it.
+- **To use a plate somewhere else**, change the `plate` name in `src/content/gallery.ts`, or the entry in `sectionPlate` (menu sections) or `dishPlate` (homepage cards).
+- **To add a plate**, add an entry to `PLATES` and use its name wherever you want it.
+
+New plates should be public domain, cropped to the subject with a soft transparent edge, no larger than about 1000 px on the long side, and saved as WebP. The `<Plate>` component adds the cream mount and the caption under the picture; pass `bare` when the plate sits inside a frame you drew yourself.
 
 ### The colours
 
@@ -76,7 +89,7 @@ There are no image files in the repo, so nothing to optimise, compress or hotlin
   --color-marigold: #ffb627;   /* ribbons, badges */
   --color-terracotta: #f0562e; /* buttons, links */
   --color-moss: #2f7d5b;       /* the green section and footer */
-  --color-sky: #79c7e3;        /* illustration backgrounds */
+  --color-moss: #3f5741;       /* the dark story section */
   --color-pink: #f58ea8;
   --color-butter: #ffe08a;
 }
@@ -86,7 +99,7 @@ Change those six values and the whole site re-skins, including the dark story se
 
 ### Fonts
 
-Three Google fonts are loaded in `src/app/layout.tsx` with `next/font`: **Fredoka** (rounded display), **Nunito** (body) and **Caveat** (the handwritten notes). Swap them there.
+Three Google fonts are loaded in `src/app/layout.tsx` with `next/font`: **Playfair Display** (display), **EB Garamond** (body) and **Pinyon Script** (the hand-lettered labels). Swap them there.
 
 ---
 
@@ -100,7 +113,7 @@ src/
     menu/ about/ gallery/ contact/
     globals.css           the design system
   components/
-    art/                  Art.tsx: every drawing, plus the dish/slot maps
+    art/                  Art.tsx: the plate library, plus the dish/section maps
     ui/                   small building blocks: Button, Container, Reveal,
                           Marquee, Stamp, DottedRow, PageHeader
     site/                 Header, Footer, ContactForm, MenuNav, MotionProvider

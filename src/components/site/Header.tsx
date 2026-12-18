@@ -7,7 +7,6 @@ import { Menu, X } from "lucide-react";
 import { nav, site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { Container } from "@/components/ui/Container";
-import { Art } from "@/components/art/Art";
 
 export function Header() {
   const pathname = usePathname();
@@ -15,7 +14,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -24,67 +23,73 @@ export function Header() {
   useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 transition-colors duration-300",
-        scrolled ? "border-b-[3px] border-ink bg-paper" : "border-b-[3px] border-transparent",
-      )}
-    >
-      <Container className="flex h-20 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2">
-          <Art name="cup" className="w-9 shrink-0" />
-          <span className="font-display text-xl font-bold leading-none tracking-tight">{site.name}</span>
-        </Link>
-
-        <nav className="hidden items-center gap-1 md:flex">
-          {nav.map((item) => {
-            const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "rounded-full border-[3px] border-transparent px-4 py-2 font-display text-sm font-semibold transition-colors",
-                  active ? "border-ink bg-butter" : "text-ink/70 hover:text-ink",
-                )}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <Link
-            href="/contact"
-            className="hidden rounded-full border-[3px] border-ink bg-terracotta px-5 py-2.5 font-display text-sm font-semibold text-cream shadow-[3px_3px_0_0_var(--color-ink)] transition-transform hover:-translate-y-0.5 sm:inline-flex"
-          >
-            Book a table
-          </Link>
-          <button
-            type="button"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-            className="inline-flex size-11 items-center justify-center rounded-full border-[3px] border-ink bg-cream md:hidden"
-          >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
-          </button>
-        </div>
-      </Container>
+    <header className="sticky top-0 z-50">
+      {/* the printed edge of the card */}
+      <div aria-hidden className="gingham h-2" />
 
       <div
         className={cn(
-          "overflow-hidden bg-paper transition-[max-height] duration-300 md:hidden",
-          open ? "max-h-96 border-b-[3px] border-ink" : "max-h-0",
+          "border-b transition-colors duration-300",
+          scrolled
+            ? "border-ink/35 bg-paper/95 backdrop-blur-[2px]"
+            : "border-ink/20 bg-paper",
         )}
       >
-        <Container className="flex flex-col gap-2 py-4">
+        <Container className="flex h-[4.5rem] items-center justify-between gap-4">
+          <Link href="/" className="group flex items-baseline gap-2 leading-none">
+            <span className="script text-[1.9rem] leading-none text-ink">Honey</span>
+            <span className="smallcaps pb-0.5 text-[0.6rem] text-brick">&amp; Hibiscus</span>
+          </Link>
+
+          <nav className="hidden items-center gap-7 md:flex">
+            {nav.map((item) => {
+              const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    "smallcaps border-b pb-1 transition-colors",
+                    active
+                      ? "border-brick text-ink"
+                      : "border-transparent text-ink/60 hover:border-ink/30 hover:text-ink",
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <Link href="/contact" className="btn hidden sm:inline-flex">
+              Book a table
+            </Link>
+            <button
+              type="button"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
+              className="inline-flex size-10 items-center justify-center border border-ink md:hidden"
+            >
+              {open ? <X className="size-4" /> : <Menu className="size-4" />}
+            </button>
+          </div>
+        </Container>
+      </div>
+
+      <div
+        className={cn(
+          "overflow-hidden border-b border-ink/25 bg-cream transition-[max-height] duration-300 md:hidden",
+          open ? "max-h-96" : "max-h-0",
+        )}
+      >
+        <Container className="flex flex-col py-2">
           {nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-2xl border-[3px] border-ink bg-cream px-4 py-3 font-display text-xl font-semibold"
+              className="smallcaps border-b border-ink/15 py-3.5 last:border-0"
             >
               {item.label}
             </Link>

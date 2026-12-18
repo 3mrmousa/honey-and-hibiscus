@@ -1,32 +1,30 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------------- */
-/*  THE DESIGN SYSTEM.                                                       */
-/*  Change these colours and the whole site follows, illustrations included: */
-/*  every drawing is filled with these same variables.                       */
+/*  THE DESIGN SYSTEM                                                        */
+/*  A printed café menu: cream paper, one ink, muted print colours, gingham   */
+/*  and stripe borders, thin rules, hand-coloured plates. Change the colours  */
+/*  here and the whole site follows.                                         */
 /* ------------------------------------------------------------------------- */
 
 @theme {
-  --color-paper: #fff1d6;
-  --color-cream: #fffbf0;
-  --color-ink: #201a16;
-  --color-ink-soft: #6b5a4b;
-  --color-marigold: #ffb627;
-  --color-terracotta: #f0562e;
-  --color-moss: #2f7d5b;
-  --color-blush: #ffd3ba;
-  --color-sky: #79c7e3;
-  --color-pink: #f58ea8;
-  --color-butter: #ffe08a;
+  --color-paper: #f4ead6;
+  --color-cream: #fbf6ea;
+  --color-ink: #2c2620;
+  --color-ink-soft: #5f5449;
+  --color-brick: #9c3a2d;
+  --color-moss: #3f5744;
+  --color-gold: #b0863a;
+  --color-slate: #56708a;
+  --color-blush: #d9b3a1;
 
-  --font-display: var(--font-fredoka);
-  --font-body: var(--font-nunito);
-  --font-script: var(--font-caveat);
+  --font-display: var(--font-playfair);
+  --font-body: var(--font-garamond);
+  --font-script: var(--font-pinyon);
 
-  --radius-card: 2rem;
+  --radius-card: 2px;
 
-  --animate-marquee: marquee 38s linear infinite;
-  --animate-wobble: wobble 6s ease-in-out infinite;
+  --animate-marquee: marquee 46s linear infinite;
 
   @keyframes marquee {
     from {
@@ -34,16 +32,6 @@
     }
     to {
       transform: translateX(-50%);
-    }
-  }
-
-  @keyframes wobble {
-    0%,
-    100% {
-      transform: rotate(-1.5deg);
-    }
-    50% {
-      transform: rotate(1.5deg);
     }
   }
 }
@@ -58,105 +46,268 @@
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-body);
-    font-weight: 500;
+    font-size: 1.0625rem;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Paper grain, laid over everything, never intercepting clicks. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.5;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
   }
 
   ::selection {
-    background-color: var(--color-marigold);
+    background-color: color-mix(in oklab, var(--color-brick) 25%, transparent);
     color: var(--color-ink);
   }
 
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
     font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 0.95;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brick);
+    outline-offset: 3px;
   }
 }
 
 @layer components {
-  /* The paper grain, drawn inline so there is no image file. */
-  .grain::after {
+  /* --- typographic furniture ------------------------------------------- */
+
+  .smallcaps {
+    font-family: var(--font-body);
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .script {
+    font-family: var(--font-script);
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1;
+  }
+
+  .lede {
+    font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+    line-height: 1.6;
+    color: var(--color-ink-soft);
+  }
+
+  .prices {
+    font-variant-numeric: oldstyle-nums;
+    font-feature-settings: "onum" 1;
+  }
+
+  .dropcap::first-letter {
+    font-family: var(--font-display);
+    float: left;
+    font-size: 3.6rem;
+    line-height: 0.78;
+    padding: 0.1em 0.12em 0 0;
+    color: var(--color-brick);
+  }
+
+  /* --- rules and borders ----------------------------------------------- */
+
+  .rule {
+    border-top: 1px solid color-mix(in oklab, var(--color-ink) 38%, transparent);
+  }
+
+  .rule-double {
+    border-top: 1px solid color-mix(in oklab, var(--color-ink) 45%, transparent);
+    border-bottom: 1px solid color-mix(in oklab, var(--color-ink) 45%, transparent);
+    padding: 3px 0;
+    height: 7px;
+  }
+
+  .rule-hair {
+    border-top: 1px solid color-mix(in oklab, var(--color-ink) 22%, transparent);
+  }
+
+  .gingham {
+    background-color: var(--color-cream);
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        color-mix(in oklab, var(--color-brick) 55%, transparent) 0 9px,
+        transparent 9px 18px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        color-mix(in oklab, var(--color-brick) 55%, transparent) 0 9px,
+        transparent 9px 18px
+      );
+  }
+
+  .gingham-soft {
+    background-color: var(--color-cream);
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        color-mix(in oklab, var(--color-brick) 26%, transparent) 0 8px,
+        transparent 8px 16px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        color-mix(in oklab, var(--color-brick) 26%, transparent) 0 8px,
+        transparent 8px 16px
+      );
+  }
+
+  .stripes {
+    background-color: var(--color-cream);
+    background-image: repeating-linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--color-slate) 26%, transparent) 0 13px,
+      transparent 13px 34px
+    );
+  }
+
+  /* A mounted plate: paper margin, hairline, and a second inner rule. */
+  .plate-mount {
+    background-color: var(--color-cream);
+    border: 1px solid color-mix(in oklab, var(--color-ink) 45%, transparent);
+    padding: 10px;
+  }
+
+  .plate-mount > * {
+    border: 1px solid color-mix(in oklab, var(--color-ink) 22%, transparent);
+  }
+
+  .frame-ornate {
+    position: relative;
+    border: 1px solid color-mix(in oklab, var(--color-brick) 70%, transparent);
+  }
+
+  .frame-ornate::before {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: 5px;
+    border: 1px solid color-mix(in oklab, var(--color-brick) 45%, transparent);
     pointer-events: none;
-    opacity: 0.22;
-    mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
   }
 
-  /* Thick ink outline plus a hard offset shadow: the cartoon look in one class. */
-  .toon {
-    border: 3px solid var(--color-ink);
-    box-shadow: 6px 6px 0 0 var(--color-ink);
+  /* --- dotted leaders --------------------------------------------------- */
+
+  .leader {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
   }
 
-  .toon-sm {
-    border: 3px solid var(--color-ink);
-    box-shadow: 3px 3px 0 0 var(--color-ink);
+  .leader-fill {
+    flex: 1 1 auto;
+    min-width: 1.5rem;
+    align-self: end;
+    margin-bottom: 0.32em;
+    border-bottom: 1.5px dotted color-mix(in oklab, var(--color-ink) 45%, transparent);
   }
 
-  /* A hand-drawn rectangle: four slightly different corners. */
-  .wobble {
-    border-radius: 2rem 1.5rem 2.25rem 1.75rem / 1.75rem 2.25rem 1.5rem 2rem;
-  }
+  /* --- buttons ---------------------------------------------------------- */
 
-  .wobble-sm {
-    border-radius: 1rem 0.75rem 1.1rem 0.85rem / 0.85rem 1.1rem 0.75rem 1rem;
-  }
-
-  .rule-dotted {
-    border-bottom: 3px dotted color-mix(in srgb, var(--color-ink) 45%, transparent);
-  }
-
-  .eyebrow {
-    font-family: var(--font-display);
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.85rem 1.5rem;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 500;
     text-transform: uppercase;
-    font-weight: 600;
+    letter-spacing: 0.16em;
+    border: 1px solid var(--color-ink);
+    background-color: var(--color-brick);
+    color: var(--color-cream);
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      transform 180ms ease;
   }
 
-  /* The little burst behind a price or a badge. */
-  .burst {
-    clip-path: polygon(
-      50% 0%,
-      61% 12%,
-      76% 5%,
-      79% 22%,
-      95% 24%,
-      88% 39%,
-      100% 50%,
-      88% 61%,
-      95% 76%,
-      79% 78%,
-      76% 95%,
-      61% 88%,
-      50% 100%,
-      39% 88%,
-      24% 95%,
-      21% 78%,
-      5% 76%,
-      12% 61%,
-      0% 50%,
-      12% 39%,
-      5% 24%,
-      21% 22%,
-      24% 5%,
-      39% 12%
-    );
+  .btn:hover {
+    background-color: color-mix(in oklab, var(--color-brick) 84%, black);
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    color: var(--color-ink);
+  }
+
+  .btn-outline:hover {
+    background-color: var(--color-ink);
+    color: var(--color-cream);
+  }
+
+  /* --- cards and panels ------------------------------------------------- */
+
+  .card-paper {
+    background-color: var(--color-cream);
+    border: 1px solid color-mix(in oklab, var(--color-ink) 40%, transparent);
+    box-shadow: 0 1px 0 0 color-mix(in oklab, var(--color-ink) 12%, transparent);
+  }
+
+  .card-inset {
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-ink) 18%, transparent);
+  }
+
+  .field {
+    width: 100%;
+    background-color: transparent;
+    border: 0;
+    border-bottom: 1px solid color-mix(in oklab, var(--color-ink) 45%, transparent);
+    padding: 0.55rem 0.1rem;
+    font-size: 1rem;
+    transition: border-color 160ms ease;
+  }
+
+  .field:focus {
+    outline: none;
+    border-bottom-color: var(--color-brick);
+  }
+
+  .field::placeholder {
+    color: color-mix(in oklab, var(--color-ink) 42%, transparent);
+    font-style: italic;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .animate-wobble {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
   }
 }
