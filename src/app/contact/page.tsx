@@ -20,7 +20,7 @@ export default function ContactPage() {
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
           <div className="space-y-8">
             <Reveal>
-              <div className="rounded-card border border-ink/10 bg-cream p-7">
+              <div className="rounded-[1.75rem] border-[3px] border-ink bg-cream p-7 shadow-[5px_5px_0_0_var(--color-ink)]">
                 <div className="flex gap-4">
                   <MapPin className="mt-0.5 size-5 shrink-0 text-terracotta" />
                   <div>
@@ -40,7 +40,7 @@ export default function ContactPage() {
             </Reveal>
 
             <Reveal delay={0.06}>
-              <div className="rounded-card border border-ink/10 bg-cream p-7">
+              <div className="rounded-[1.75rem] border-[3px] border-ink bg-cream p-7 shadow-[5px_5px_0_0_var(--color-ink)]">
                 <div className="flex gap-4">
                   <Clock className="mt-0.5 size-5 shrink-0 text-terracotta" />
                   <div className="w-full">
@@ -63,28 +63,28 @@ export default function ContactPage() {
               <div className="grid gap-3 sm:grid-cols-2">
                 <a
                   href={`tel:${site.phone.replace(/\s/g, "")}`}
-                  className="flex items-center gap-3 rounded-2xl border border-ink/10 bg-paper px-5 py-4 text-sm transition-colors hover:border-ink/30"
+                  className="flex items-center gap-3 rounded-2xl border-[3px] border-ink bg-cream px-5 py-4 font-display text-sm font-semibold transition-colors hover:bg-butter"
                 >
                   <Phone className="size-4 text-terracotta" />
                   {site.phone}
                 </a>
                 <a
                   href={`mailto:${site.email}`}
-                  className="flex items-center gap-3 rounded-2xl border border-ink/10 bg-paper px-5 py-4 text-sm transition-colors hover:border-ink/30"
+                  className="flex items-center gap-3 rounded-2xl border-[3px] border-ink bg-cream px-5 py-4 font-display text-sm font-semibold transition-colors hover:bg-butter"
                 >
                   <Mail className="size-4 text-terracotta" />
                   {site.email}
                 </a>
                 <a
                   href={site.socials[0].href}
-                  className="flex items-center gap-3 rounded-2xl border border-ink/10 bg-paper px-5 py-4 text-sm transition-colors hover:border-ink/30"
+                  className="flex items-center gap-3 rounded-2xl border-[3px] border-ink bg-cream px-5 py-4 font-display text-sm font-semibold transition-colors hover:bg-butter"
                 >
                   <Instagram className="size-4 text-terracotta" />
                   {site.socials[0].label}
                 </a>
                 <a
                   href={`https://wa.me/${site.whatsapp.replace(/\D/g, "")}`}
-                  className="flex items-center gap-3 rounded-2xl border border-ink/10 bg-paper px-5 py-4 text-sm transition-colors hover:border-ink/30"
+                  className="flex items-center gap-3 rounded-2xl border-[3px] border-ink bg-cream px-5 py-4 font-display text-sm font-semibold transition-colors hover:bg-butter"
                 >
                   <Phone className="size-4 text-terracotta" />
                   WhatsApp
@@ -97,7 +97,7 @@ export default function ContactPage() {
                   third-party frame, and it always loads. */}
               <a
                 href={site.address.mapUrl}
-                className="group relative block overflow-hidden rounded-card border border-ink/10 bg-blush/60 p-7"
+                className="group relative block overflow-hidden rounded-[1.75rem] border-[3px] border-ink bg-blush/70 p-7 shadow-[5px_5px_0_0_var(--color-ink)] transition-transform hover:-translate-y-0.5"
               >
                 <div
                   aria-hidden

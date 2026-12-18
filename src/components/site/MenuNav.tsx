@@ -28,17 +28,15 @@ export function MenuNav({ categories }: { categories: { id: string; title: strin
   }, [categories]);
 
   return (
-    <div className="sticky top-20 z-40 border-y border-ink/10 bg-paper/90 backdrop-blur-md">
+    <div className="sticky top-20 z-40 border-y-[3px] border-ink bg-paper">
       <Container className="flex gap-2 overflow-x-auto py-3">
         {categories.map((c) => (
           <a
             key={c.id}
             href={`#${c.id}`}
             className={cn(
-              "whitespace-nowrap rounded-full border px-4 py-2 text-sm transition-colors",
-              active === c.id
-                ? "border-ink bg-ink text-cream"
-                : "border-ink/15 text-ink/70 hover:border-ink/40 hover:text-ink",
+              "whitespace-nowrap rounded-full border-[3px] border-ink px-4 py-2 font-display text-sm font-semibold transition-colors",
+              active === c.id ? "bg-terracotta text-cream" : "bg-cream text-ink hover:bg-butter",
             )}
           >
             {c.title}

@@ -1,8 +1,8 @@
 # Honey & Hibiscus
 
-A multi-page café website template. Warm, illustrated, editorial: cream paper, marigold and terracotta, a serif display face, dotted menu leaders and a hand-drawn feel.
+A multi-page café website template. Drawn, not photographed: every food item, plant, cat and coffee cup is a hand-drawn SVG in the repo, set in bold flat colour with thick ink outlines, chunky rounded type, sticker badges and a paper grain.
 
-Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, **GSAP** (with `@gsap/react`), **Lenis** smooth scrolling, **Embla** and **lucide-react** icons.
+Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, **GSAP** (with `@gsap/react`), **Lenis** smooth scrolling and **lucide-react** icons. No photography and no image files: the illustrations are SVG components filled with the same colour variables as the rest of the site.
 
 - **Live demo:** https://honey-hibiscus.vercel.app
 - **Pages:** Home · Menu · Our story · Gallery · Visit
@@ -33,8 +33,10 @@ Everything a café owner would want to edit lives in four small files. You shoul
 | --- | --- |
 | Café name, tagline, address, phone, hours, socials, homepage copy | `src/content/site.ts` |
 | The menu: categories, dishes, prices, dietary tags | `src/content/menu.ts` |
-| The gallery photos and their captions | `src/content/gallery.ts` |
-| The photos themselves | `public/images/` |
+| The gallery captions | `src/content/gallery.ts` |
+| The drawings | `src/components/art/Art.tsx` (one component per drawing) |
+| Which drawing goes in each gallery tile | the `art` field in `src/content/gallery.ts` |
+| Which drawing appears beside a menu item | `dishArt` at the bottom of `src/components/art/Art.tsx` |
 | Colours, fonts, spacing, the paper texture | `src/app/globals.css` |
 | Page titles and meta descriptions | each page's `metadata` export in `src/app/*/page.tsx` |
 
@@ -53,23 +55,30 @@ Everything a café owner would want to edit lives in four small files. You shoul
 
 Add a dish by adding an object. Add a section by adding a category to the `menu` array; the menu page and its sticky category nav both read from it.
 
-### The photos
+### The drawings
 
-Drop your own files into `public/images/` using the same names (`hero.jpg`, `latte.jpg`, …) and nothing else needs to change. Or point the paths in `src/content/site.ts` and `src/content/gallery.ts` at new files.
+Every illustration is a small SVG component in `src/components/art/Art.tsx`: a cup with a face, a croissant, a cake, a cat, a plant, the shop front, a sun, sparkles. They use the palette variables, so they change colour with the site.
 
-Photos are served through `next/image`, so they are resized and converted to WebP/AVIF automatically. Portrait photos around 1600px wide look best.
+- **To change a drawing**, edit its component in that file.
+- **To use a different drawing somewhere**, change the `art` name in `src/content/gallery.ts`, or the entry in `dishArt` for a menu item.
+- **To add a drawing**, write a component with a `viewBox="0 0 200 200"`, use the shared `common` stroke settings, then add it to the `ART` map.
+
+There are no image files in the repo, so nothing to optimise, compress or hotlink.
 
 ### The colours
 
 ```css
 /* src/app/globals.css */
 @theme {
-  --color-paper: #fbf4e4;      /* page background */
-  --color-cream: #fffdf6;      /* cards */
-  --color-ink: #241b12;        /* text */
-  --color-marigold: #e0a02b;   /* accents, stamps */
-  --color-terracotta: #bf5a32; /* links, eyebrows */
-  --color-moss: #43593c;       /* the dark section */
+  --color-paper: #fff1d6;      /* page background */
+  --color-cream: #fffbf0;      /* cards */
+  --color-ink: #201a16;        /* text and every outline */
+  --color-marigold: #ffb627;   /* ribbons, badges */
+  --color-terracotta: #f0562e; /* buttons, links */
+  --color-moss: #2f7d5b;       /* the green section and footer */
+  --color-sky: #79c7e3;        /* illustration backgrounds */
+  --color-pink: #f58ea8;
+  --color-butter: #ffe08a;
 }
 ```
 
@@ -77,7 +86,7 @@ Change those six values and the whole site re-skins, including the dark story se
 
 ### Fonts
 
-Three Google fonts are loaded in `src/app/layout.tsx` with `next/font`: **Fraunces** (display), **Karla** (body) and **Caveat** (the handwritten note). Swap them there.
+Three Google fonts are loaded in `src/app/layout.tsx` with `next/font`: **Fredoka** (rounded display), **Nunito** (body) and **Caveat** (the handwritten notes). Swap them there.
 
 ---
 
@@ -91,6 +100,7 @@ src/
     menu/ about/ gallery/ contact/
     globals.css           the design system
   components/
+    art/                  Art.tsx: every drawing, plus the dish/slot maps
     ui/                   small building blocks: Button, Container, Reveal,
                           Marquee, Stamp, DottedRow, PageHeader
     site/                 Header, Footer, ContactForm, MenuNav, MotionProvider

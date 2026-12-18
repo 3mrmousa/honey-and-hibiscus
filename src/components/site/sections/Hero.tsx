@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
@@ -9,6 +8,7 @@ import { hero, site } from "@/content/site";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Stamp } from "@/components/ui/Stamp";
+import { Art } from "@/components/art/Art";
 
 gsap.registerPlugin(useGSAP);
 
@@ -21,31 +21,30 @@ export function Hero() {
 
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-      tl.from("[data-hero-line]", { yPercent: 115, duration: 1.1, stagger: 0.1 })
-        .from("[data-hero-fade]", { y: 24, opacity: 0, duration: 0.8, stagger: 0.12 }, "-=0.7")
-        .from("[data-hero-photo]", { clipPath: "inset(0 0 100% 0)", duration: 1.3, ease: "power3.inOut" }, 0.15)
-        .from("[data-hero-detail]", { scale: 0.86, opacity: 0, duration: 1, ease: "back.out(1.4)" }, 0.85)
-        .from("[data-hero-stamp]", { scale: 0.4, rotate: -40, opacity: 0, duration: 0.9, ease: "back.out(1.7)" }, 1);
+      tl.from("[data-hero-line]", { yPercent: 115, duration: 1, stagger: 0.09 })
+        .from("[data-hero-fade]", { y: 20, opacity: 0, duration: 0.7, stagger: 0.1 }, "-=0.6")
+        .from("[data-hero-photo]", { yPercent: 8, opacity: 0, duration: 1.1, ease: "back.out(1.2)" }, 0.1)
+        .from("[data-hero-prop]", { scale: 0.4, opacity: 0, rotate: -12, duration: 0.8, stagger: 0.07, ease: "back.out(1.7)" }, 0.5)
+        .from("[data-hero-stamp]", { scale: 0.4, rotate: -40, opacity: 0, duration: 0.8, ease: "back.out(1.7)" }, 0.9);
     },
     { scope: root },
   );
 
   return (
-    <section ref={root} className="relative overflow-hidden pb-16 pt-8 sm:pb-24 sm:pt-12">
-      {/* soft sun wash behind the headline */}
+    <section ref={root} className="relative overflow-hidden pb-16 pt-6 sm:pb-24 sm:pt-10">
       <div
         aria-hidden
-        className="pointer-events-none absolute -left-40 -top-40 size-[38rem] rounded-full bg-marigold/20 blur-[120px]"
+        className="pointer-events-none absolute -left-32 -top-40 size-[32rem] rounded-full bg-butter/70 blur-[90px]"
       />
-      <Container className="relative grid items-center gap-14 lg:grid-cols-[1.06fr_0.94fr] lg:gap-12">
+      <Container className="relative grid items-center gap-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12">
         <div>
-          <p data-hero-fade className="eyebrow text-terracotta">
+          <p data-hero-fade className="eyebrow inline-block rounded-full border-[3px] border-ink bg-marigold px-4 py-1.5">
             {hero.eyebrow}
           </p>
 
-          <h1 className="mt-6 text-[clamp(2.6rem,4.9vw,4.35rem)] leading-[0.92]">
+          <h1 className="mt-6 text-[clamp(2.7rem,5.2vw,4.6rem)] leading-[0.9]">
             {hero.title.map((line) => (
-              <span key={line} className="block overflow-hidden pb-[0.06em]">
+              <span key={line} className="block overflow-hidden pb-[0.08em]">
                 <span data-hero-line className="block">
                   {line}
                 </span>
@@ -53,53 +52,50 @@ export function Hero() {
             ))}
           </h1>
 
-          <p data-hero-fade className="mt-7 max-w-md text-base leading-relaxed text-ink-soft">
+          <p data-hero-fade className="mt-7 max-w-md text-base font-semibold leading-relaxed text-ink-soft">
             {hero.intro}
           </p>
 
-          <div data-hero-fade className="mt-9 flex flex-wrap items-center gap-3">
+          <div data-hero-fade className="mt-9 flex flex-wrap items-center gap-4">
             <Button href={hero.primaryCta.href}>{hero.primaryCta.label}</Button>
             <Button href={hero.secondaryCta.href} variant="outline">
               {hero.secondaryCta.label}
             </Button>
           </div>
 
-          <div data-hero-fade className="mt-10 flex items-center gap-4 border-t border-ink/10 pt-5 text-sm text-ink-soft">
+          <div
+            data-hero-fade
+            className="mt-10 flex items-center gap-3 rounded-full border-[3px] border-ink bg-cream px-5 py-3 text-sm font-bold sm:w-fit"
+          >
             <ArrowDownRight className="size-4 text-terracotta" />
             <p>
-              Open today <span className="text-ink">{site.hours[0].time}</span> · {site.tagline}
+              Open today <span className="text-terracotta">{site.hours[0].time}</span> · {site.tagline}
             </p>
           </div>
         </div>
 
+        {/* The illustrated window: everything here is drawn in src/components/art */}
         <div className="relative">
-          <div data-hero-photo className="relative aspect-4/5 overflow-hidden rounded-[2rem] bg-blush">
-            <Image
-              src={hero.image.src}
-              alt={hero.image.alt}
-              fill
-              priority
-              sizes="(max-width: 1024px) 92vw, 46vw"
-              className="object-cover"
-            />
-          </div>
-
           <div
-            data-hero-detail
-            className="absolute -bottom-8 -left-4 w-32 overflow-hidden rounded-2xl border-4 border-paper sm:-left-8 sm:w-44"
+            data-hero-photo
+            className="relative aspect-4/5 overflow-hidden rounded-[2.5rem] border-4 border-ink bg-sky shadow-[10px_10px_0_0_var(--color-ink)]"
           >
-            <div className="relative aspect-square">
-              <Image src={hero.detail.src} alt={hero.detail.alt} fill sizes="180px" className="object-cover" />
-            </div>
+            <span data-hero-prop className="absolute start-5 top-5 w-20 animate-wobble sm:w-24"><Art name="sun" className="w-full" /></span>
+            <Art name="sparkle" className="absolute end-8 top-8 w-9" />
+            <span data-hero-prop className="absolute left-1/2 top-[14%] w-[74%] -translate-x-1/2"><Art name="shop" className="w-full" /></span>
+            <span data-hero-prop className="absolute bottom-[18%] start-2 w-24 sm:w-28"><Art name="plant" className="w-full" /></span>
+            <span data-hero-prop className="absolute bottom-[17%] end-3 w-20 sm:w-24"><Art name="cat" className="w-full" /></span>
+            <span data-hero-prop className="absolute bottom-[24%] left-[40%] w-20 rotate-6 sm:w-24"><Art name="cup" className="w-full" /></span>
+            <Art name="sparkle" className="absolute end-6 top-[46%] w-7" />
+
+            <div aria-hidden className="absolute inset-x-0 bottom-0 h-[16%] border-t-4 border-ink bg-moss" />
           </div>
 
-          <div data-hero-stamp className="absolute -right-2 -top-6 sm:-right-6">
+          <div data-hero-stamp className="absolute -end-4 -top-6 sm:-end-7">
             <Stamp {...site.stamp} className="rotate-12" />
           </div>
 
-          <p className="absolute -bottom-14 right-0 font-script text-2xl text-terracotta/90 sm:-bottom-12">
-            the good corner
-          </p>
+          <p className="absolute -bottom-12 end-2 font-script text-3xl text-terracotta">see you inside!</p>
         </div>
       </Container>
     </section>

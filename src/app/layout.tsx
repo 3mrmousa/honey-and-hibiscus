@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
-import { Caveat, Fraunces, Karla } from "next/font/google";
+import { Caveat, Fredoka, Nunito } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { MotionProvider } from "@/components/site/MotionProvider";
 
-const fraunces = Fraunces({
+const fredoka = Fredoka({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-fredoka",
   display: "swap",
 });
 
-const karla = Karla({
+const nunito = Nunito({
   subsets: ["latin"],
-  variable: "--font-karla",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-nunito",
   display: "swap",
 });
 
@@ -36,7 +38,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${karla.variable} ${caveat.variable}`}>
+    <html lang="en" className={`${fredoka.variable} ${nunito.variable} ${caveat.variable}`}>
       <body className="grain relative antialiased">
         <a
           href="#main"

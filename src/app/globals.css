@@ -2,27 +2,31 @@
 
 /* ------------------------------------------------------------------------- */
 /*  THE DESIGN SYSTEM.                                                       */
-/*  Change the colours here and the whole site follows.                      */
+/*  Change these colours and the whole site follows, illustrations included: */
+/*  every drawing is filled with these same variables.                       */
 /* ------------------------------------------------------------------------- */
 
 @theme {
-  --color-paper: #fbf4e4;
-  --color-cream: #fffdf6;
-  --color-ink: #241b12;
-  --color-ink-soft: #5b4a38;
-  --color-marigold: #e0a02b;
-  --color-terracotta: #bf5a32;
-  --color-moss: #43593c;
-  --color-blush: #efd9c6;
+  --color-paper: #fff1d6;
+  --color-cream: #fffbf0;
+  --color-ink: #201a16;
+  --color-ink-soft: #6b5a4b;
+  --color-marigold: #ffb627;
+  --color-terracotta: #f0562e;
+  --color-moss: #2f7d5b;
+  --color-blush: #ffd3ba;
+  --color-sky: #79c7e3;
+  --color-pink: #f58ea8;
+  --color-butter: #ffe08a;
 
-  --font-display: var(--font-fraunces);
-  --font-body: var(--font-karla);
+  --font-display: var(--font-fredoka);
+  --font-body: var(--font-nunito);
   --font-script: var(--font-caveat);
 
-  --radius-card: 1.75rem;
+  --radius-card: 2rem;
 
-  /* The ribbon under the hero. Used by components/ui/Marquee.tsx */
   --animate-marquee: marquee 38s linear infinite;
+  --animate-wobble: wobble 6s ease-in-out infinite;
 
   @keyframes marquee {
     from {
@@ -30,6 +34,16 @@
     }
     to {
       transform: translateX(-50%);
+    }
+  }
+
+  @keyframes wobble {
+    0%,
+    100% {
+      transform: rotate(-1.5deg);
+    }
+    50% {
+      transform: rotate(1.5deg);
     }
   }
 }
@@ -44,7 +58,7 @@
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-body);
-    font-feature-settings: "ss01", "cv01";
+    font-weight: 500;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -57,42 +71,84 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 0.98;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 0.95;
   }
-
 }
 
 @layer components {
-  /* A very light paper grain, drawn with an inline SVG so there is no image. */
+  /* The paper grain, drawn inline so there is no image file. */
   .grain::after {
     content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
-    opacity: 0.28;
+    opacity: 0.22;
     mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
   }
 
+  /* Thick ink outline plus a hard offset shadow: the cartoon look in one class. */
+  .toon {
+    border: 3px solid var(--color-ink);
+    box-shadow: 6px 6px 0 0 var(--color-ink);
+  }
+
+  .toon-sm {
+    border: 3px solid var(--color-ink);
+    box-shadow: 3px 3px 0 0 var(--color-ink);
+  }
+
+  /* A hand-drawn rectangle: four slightly different corners. */
+  .wobble {
+    border-radius: 2rem 1.5rem 2.25rem 1.75rem / 1.75rem 2.25rem 1.5rem 2rem;
+  }
+
+  .wobble-sm {
+    border-radius: 1rem 0.75rem 1.1rem 0.85rem / 0.85rem 1.1rem 0.75rem 1rem;
+  }
+
   .rule-dotted {
-    border-bottom: 2px dotted color-mix(in srgb, var(--color-ink) 35%, transparent);
+    border-bottom: 3px dotted color-mix(in srgb, var(--color-ink) 45%, transparent);
   }
 
   .eyebrow {
-    font-size: 0.7rem;
-    letter-spacing: 0.22em;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     font-weight: 600;
   }
 
-  .ticket {
-    background-image: radial-gradient(circle at 0 50%, transparent 11px, var(--color-cream) 12px),
-      radial-gradient(circle at 100% 50%, transparent 11px, var(--color-cream) 12px);
-    background-size: 51% 100%;
-    background-repeat: no-repeat;
-    background-position: left, right;
+  /* The little burst behind a price or a badge. */
+  .burst {
+    clip-path: polygon(
+      50% 0%,
+      61% 12%,
+      76% 5%,
+      79% 22%,
+      95% 24%,
+      88% 39%,
+      100% 50%,
+      88% 61%,
+      95% 76%,
+      79% 78%,
+      76% 95%,
+      61% 88%,
+      50% 100%,
+      39% 88%,
+      24% 95%,
+      21% 78%,
+      5% 76%,
+      12% 61%,
+      0% 50%,
+      12% 39%,
+      5% 24%,
+      21% 22%,
+      24% 5%,
+      39% 12%
+    );
   }
 }
 
@@ -100,7 +156,7 @@
   html {
     scroll-behavior: auto;
   }
-  [data-reveal] {
-    opacity: 1 !important;
+  .animate-wobble {
+    animation: none;
   }
 }

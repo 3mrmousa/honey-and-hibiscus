@@ -55,8 +55,6 @@ export const hero = {
     "We roast in small batches, bake before the shutters go up, and keep the courtyard open until the last table leaves. No rush, no queue, no music you have to shout over.",
   primaryCta: { label: "See the menu", href: "/menu" },
   secondaryCta: { label: "Find us", href: "/contact" },
-  image: { src: "/images/hero.jpg", alt: "A sunlit corner of the café with a plant and a small round table" },
-  detail: { src: "/images/pour.jpg", alt: "Milk being poured into a cup of coffee" },
 };
 
 export const marquee = [
@@ -94,21 +92,18 @@ export const signatures = [
     name: "Hibiscus cold brew",
     description: "Eighteen-hour cold brew, hibiscus syrup, orange peel, over one big cube.",
     price: 95,
-    image: { src: "/images/iced.jpg", alt: "A tall glass of iced coffee on a woven mat" },
     badge: "House favourite",
   },
   {
     name: "Cardamom bun",
     description: "Laminated dough, green cardamom, pearl sugar. Baked at six, gone by noon.",
     price: 65,
-    image: { src: "/images/croissant.jpg", alt: "Fresh croissants stacked in the pastry case" },
     badge: "Baked daily",
   },
   {
     name: "Honey cake",
     description: "Five thin layers, sour cream between each, wild honey from the Delta.",
     price: 80,
-    image: { src: "/images/cake.jpg", alt: "A slice of honey cake on a plate with a fork" },
     badge: "Since 2016",
   },
 ];
@@ -128,8 +123,6 @@ export const story = {
     { value: "40", label: "Seats in total" },
     { value: "5am", label: "The oven goes on" },
   ],
-  image: { src: "/images/barista.jpg", alt: "A barista pouring milk into a cup at the bar" },
-  imageSmall: { src: "/images/latte.jpg", alt: "A latte in a brown ceramic cup" },
 };
 
 export const values = [
